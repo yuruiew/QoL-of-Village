@@ -30,6 +30,7 @@
 #include <cstdarg>
 #include <cstdio>
 #include "game_window.h"   // KB-113: toast 必须锚游戏客户区，禁用全屏坐标
+#include "logging.h"       // 静默模式下事件改写进 qol 日志（2026-12-06）
 
 // _countof 兜底：部分 MOD 的编译单元未间接引入 <stdlib.h>（_countof 定义处），
 // 这里自行定义，保证 obs.h 自包含、不依赖调用方的 include 顺序。
@@ -92,6 +93,31 @@ inline void obsRedraw(HWND);
 // 自动隐藏：不依赖窗口线程的消息循环（历史失败根因之一）。
 static volatile LONG g_obsHideAt     = 0;   // GetTickCount 过期时刻，0=无待隐藏
 static volatile LONG g_obsHideThread = 0;   // 1=已有隐藏线程在跑
+
+// ---------------- 静默模式（2026-12-06） ----------------
+// 需求：运行时左上角不再弹 MOD 提示，事件改为静默写日志。
+// 实现：事件仍写 events[] 环形缓冲（state_probe / ModManager 可读），
+//       但完全不建浮层窗口、不 ShowWindow、不重绘。
+// 逃生口：设环境变量 QOL_TOAST=1 可临时恢复屏幕提示（排查时用，免重编）。
+static bool g_obsSilent = true;
+
+inline void obsReadSilentSwitch() {
+    wchar_t v[8] = { 0 };
+    DWORD n = GetEnvironmentVariableW(L"QOL_TOAST", v, _countof(v));
+    if (n > 0 && (v[0] == L'1' || v[0] == L'y' || v[0] == L'Y'))
+        g_obsSilent = false;   // 显式要求显示
+}
+
+// 静默模式下把事件文本转 UTF-8 写进 qol 日志（受 qol_log.cfg level 门控）。
+inline void obsLogEvent(const wchar_t* text, int severity) {
+    if (!text || !text[0]) return;
+    char u8[OBS_ETXT * 4];
+    int n = WideCharToMultiByte(CP_UTF8, 0, text, -1, u8, (int)sizeof(u8), nullptr, nullptr);
+    if (n <= 0) return;
+    static const char* kSev[4] = { "INFO", "OK", "WARN", "ERROR" };
+    const char* s = (severity >= 0 && severity <= 3) ? kSev[severity] : "INFO";
+    ::Log("[hud/%s] %s\n", s, u8);
+}
 
 // ---------------- 内部：找/建 MOD 槽 ----------------
 inline ObsMod* obsFindMod(const char* mod) {
@@ -181,6 +207,20 @@ inline void obsPush(const wchar_t* text, int severity, int durationMs) {
     (void)durationMs;  // 停留时长由 2500ms 事件窗口 + 隐藏线程控制
     if (!g_obs) return;
 
+    // 先无条件写环形缓冲：这是 AI / state_probe 的数据源，静默模式也要保留。
+    LONG idx = InterlockedIncrement(&g_obs->tail) - 1;
+    ObsEvent* e = &g_obs->events[idx % OBS_EVTS];
+    wcsncpy_s(e->text, text, _TRUNCATE);
+    e->severity = severity;
+    e->t = GetTickCount();
+    e->used = 1;
+
+    // 静默模式：事件只落日志，不建窗口、不显示、不重绘。
+    if (g_obsSilent) {
+        obsLogEvent(text, severity);
+        return;
+    }
+
     // 关键：不再假设「首个 Init 的 DLL 一定建过窗口」。任何 DLL 发 toast 时，
     // ownerWnd 无效就由本 DLL 在锁内认领创建（见 obsEnsureWindow）。
     HWND w = obsEnsureWindow();
@@ -193,13 +233,6 @@ inline void obsPush(const wchar_t* text, int severity, int durationMs) {
         QolAnchorToClient(16, 16, tw, th, &ax, &ay);
         SetWindowPos(w, HWND_TOPMOST, ax, ay, tw, th, SWP_NOACTIVATE);
     }
-
-    LONG idx = InterlockedIncrement(&g_obs->tail) - 1;
-    ObsEvent* e = &g_obs->events[idx % OBS_EVTS];
-    wcsncpy_s(e->text, text, _TRUNCATE);
-    e->severity = severity;
-    e->t = GetTickCount();
-    e->used = 1;
 
     if (w && IsWindow(w)) {
         // 兜底纠正：窗口可能由未重编的旧 DLL 首建（仍是 LWA_COLORKEY），
@@ -309,6 +342,12 @@ inline void obsRedraw(HWND w) {
 inline LRESULT CALLBACK ObsWndProc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
     if (msg == WM_DESTROY) { return 0; }
     if (msg == WM_TIMER || msg == WM_USER + 1) {
+        // 2026-12-06：静默模式下一律不显示。防止「本 DLL 静默、但另一份
+        // 旧版 DLL 建过窗口」时，定时器把浮层重新刷出来。
+        if (g_obsSilent) {
+            if (IsWindowVisible(w)) ShowWindow(w, SW_HIDE);
+            return 0;
+        }
         // 轮询共享内存：有未过期事件就显示并重绘，否则隐藏
         bool any = false;
         if (g_obs) {
@@ -342,6 +381,7 @@ inline LRESULT CALLBACK ObsWndProc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
 // 永远不显示（2026-11-07 23:16 实机：仅自建窗口的 TF/PA/CameraZoom 有 HUD）。
 inline HWND obsEnsureWindow() {
     if (!g_obs) return nullptr;
+    if (g_obsSilent) return nullptr;   // 静默模式：绝不建浮层窗口
     if (g_obs->ownerWnd && IsWindow(g_obs->ownerWnd)) return g_obs->ownerWnd;
 
     HANDLE mx = CreateMutexW(nullptr, FALSE, L"QolObsWndLock");
@@ -402,6 +442,8 @@ inline void Init(HMODULE hModule) {
     if (inited) return;
     inited = true;
 
+    obsReadSilentSwitch();   // QOL_TOAST=1 可恢复屏幕提示，默认静默
+
     HMODULE self = hModule;
     if (!self) {
         // self-resolve：取包含本函数实例的 DLL 模块
@@ -432,7 +474,8 @@ inline void Init(HMODULE hModule) {
     }
 
     // 仅首个 Init 的 DLL 创建浮层窗口
-    if (g_obs && created && g_obs->magic == OBS_MAGIC) {
+    // 2026-12-06：静默模式下完全不建窗口——事件只进共享内存 + 日志。
+    if (g_obs && created && g_obs->magic == OBS_MAGIC && !g_obsSilent) {
         g_obsOwner = true;
         WNDCLASSEXW wc = {};
         wc.cbSize = sizeof(wc);
