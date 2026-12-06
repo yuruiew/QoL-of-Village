@@ -1,0 +1,48 @@
+﻿QoL Mod Pack v1.32（build 26775982）— 源码说明
+============================================================
+整理日期：2026-12-06
+
+范围
+  · 8 个功能 MOD + ModManager 加载器的源码（均已适配 v1.32 并验证）
+  · QoL_Shared 共享框架
+  · PluginTemplate 新 MOD 脚手架
+
+收录清单
+  AutoFish            v1.6.10
+  AutoPet             v0.6.14
+  BirthdayReminder    v1.2.1
+  HuntOneShot         v1.1.21
+  MineHelper          v1.0.22
+  MonsterMark         v1.1.4
+  SaveGuard           v1.3.18
+  Scarecrow           v1.0.14
+  ModManager          v1.2.23
+
+未收录
+  AutoHarvest / ChestSort / Sower / SickleHarvest / SelfServiceStore /
+  TimeFreeze / EyeFix / CameraZoom / ProductionAuto / DebugHUD
+
+  这些 MOD 仍停留在 v1.30（build 25640656）的地址上，而它们引用的
+  QoL_Shared/exe_guard.h 已经更新到 v1.32 —— 版本闸门会放行，但内部 RVA
+  全是旧值，编译后装上会往错误地址写 hook，可能直接崩游戏。因此不收录。
+
+约定
+  · 源码从开发目录逐字节复制，未做混淆、脱敏或改写
+  · 不含构建产物（*.dll / *.obj / *.lib / *.exp / *.pdb）、不含 *.bak 备份
+  · 所有文件 UTF-8 无 BOM，行尾 CRLF
+  · 含 83 处 __try/__except，必须用 MSVC 编译（g++ / clang 编不过）
+
+构建
+  见仓库 tools/README.md。核心是 tools/build.py，直接调 cl.exe，
+  不依赖 msbuild、不写注册表。
+
+版本指纹（v1.32 / build 26775982）
+  size   = 18455560
+  tag    = 0xD59E672D305491BB
+  sha256 = A9076F80C1963102D7DA1A2630E005AD346F09FE8F7C6B0DE2A47B944890024EF
+
+  注意：版本闸门有三套独立实现（QoL_Shared/exe_guard.h、MonsterMark 内联、
+  SaveGuard 内联），改适配时必须全部 grep 到，否则会出现"装上了但毫无效果"。
+
+作者：yuruiew（v1.32 适配）
+原始 MOD 作者：PHJ & 消失的清风、BigL233、gloaming

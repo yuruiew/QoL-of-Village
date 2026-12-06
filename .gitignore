@@ -1,0 +1,30 @@
+# 构建产物
+*.obj
+*.exp
+*.lib
+*.pdb
+*.ilk
+*.idb
+*.res
+obj/
+out/
+x64/
+Debug/
+Release/
+
+# 备份 / 临时
+*.bak
+*.bak_*
+*.orig
+*~
+*.tmp
+*.log
+待用MOD*/
+待用MOD_已卸载_*/
+
+# 编辑器
+.vs/
+.vscode/
+*.user
+*.suo
+*.VC.db
