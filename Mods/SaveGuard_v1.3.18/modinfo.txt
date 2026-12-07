@@ -1,0 +1,8 @@
+# QoL MOD 版本清单（devkit deploy 生成，勿手改）
+name=SaveGuard
+version=v1.3.18
+game_size=18455560
+game_tag=D59E672D305491BB
+game_build=26775982
+game_version=v1.32
+deployed=2026-10-29T17:41:12

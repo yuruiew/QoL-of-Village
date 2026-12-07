@@ -11,7 +11,7 @@
 
 ## 下载
 
-- **二进制包**：`releases/VillageQoL_v1.32_build26775982.zip`（约 855 KB / 27 项）
+- **二进制包**：`releases/VillageQoL_v1.32_build26775982.zip`（729 KB / 27 项）
 - **源码**：本仓库 `source/` 目录，8 个功能 MOD + `ModManager` + `QoL_Shared` 共享框架 + `PluginTemplate` 脚手架
 - 包内附 `README_使用说明.md`（玩家向）、`技术复盘_v1.32适配记录.md`（开发者向）、`文件清单.txt`（逐文件 SHA-256）
 
@@ -21,7 +21,9 @@
 2. **装 MOD**：把包内 `Mods\` 下的 9 个子文件夹原样复制到游戏根目录的 `Mods\`（例如 `Mods\AutoFish_v1.6.10\autofish.dll`）。
 3. **开玩**：从 Steam 启动，MOD 自动加载。首次加载成功后游戏根目录会出现 `故障日志\` 文件夹。
 
-**懒人法**：直接双击包内 `install.bat`，或把游戏目录 / `village.exe` 拖到 `install.bat` 上。
+**懒人法**：直接双击 `install.bat`，或把游戏目录 / `village.exe` 拖到 `install.bat` 上。
+
+> 仓库根目录本身就带 `Mods/` 和 `游戏根目录/`，所以**克隆下来直接双击 `install.bat` 就能装**，不必先解压 zip。zip 只是给不想用 git 的人准备的同一份内容。
 
 安装器会自动完成四件事：定位游戏目录（Steam 卸载注册表 → SteamPath → 全盘常见路径 → 手动输入）→ 备份原版基座 → 同前缀旧版本移到 `待用MOD\` → 复制 MOD 并逐个核对。版本指纹不符只警告、不阻断。
 
@@ -72,6 +74,8 @@ QoL-of-Village/
 ├── LICENSE                      MIT
 ├── install.bat                  一键安装（GBK 编码，cmd 直接双击）
 ├── uninstall.bat                一键卸载
+├── Mods/                        9 个 MOD（install.bat 从这里复制）
+├── 游戏根目录/                   steam_api64.dll 加载器 + QoL_hot.json + qol_log.cfg
 ├── steam_api64.dll              桥接基座（MOD 加载器，178,176 字节）
 ├── releases/
 │   └── VillageQoL_v1.32_build26775982.zip

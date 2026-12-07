@@ -23,16 +23,16 @@ Mods/SaveGuard_v1.3.18/modinfo.txt                        213  016C6F359EF436A06
 Mods/SaveGuard_v1.3.18/saveguard.dll                   102400  2C3E92777A1551F8E1299E2812932D706E6C91065810A7E1D794B8048D028E18
 Mods/Scarecrow_v1.0.14/modinfo.txt                        213  0585EB8B95BB86818D491EE641B609D167CF7A8CD103706A10C4CDDA37FACD4D
 Mods/Scarecrow_v1.0.14/scarecrow.dll                    90624  87CAD3F9642070D8386A25695EF6AF1E8DD2110AF0FB93687DFAAD6DB53F1C4B
-README_使用说明.md                                          14251  C3DBCA69202474FCDDC3F06BB035335E6E830A31D23AC03498518A92C943DF02
+README_使用说明.md                                          14676  F86362FEED26E99E25735BF36FACAE81887AF0B9DBAE4197766106152B2796F8
 install.bat                                              8030  9DA70444FC8037A6DE915C31CC7379B63371D3F27DCD26F07B95B495A36ABF18
 uninstall.bat                                            6501  A4972B2A7157B53F23C47837D72D6E6AD0044D4F6B34517DE30D1D7966638730
-技术复盘_v1.32适配记录.md                                       18800  B5D5DF9A9155096A8EE58CD8DCA9C0C48FA20B7C9E0A73BF1EDC527D5BF23733
-游戏根目录/QoL_hot.json                                       1690  58BB854F2C40C9559A3D60E7AF962D2F165C2462957D372DF95616A7AA4A6A1A
+技术复盘_v1.32适配记录.md                                       20940  D52C8303F93B8B07C320A56248D3DF6E86ABFA4561512E1E63CC3AB25D2C8556
+游戏根目录/QoL_hot.json                                       1690  EC59A2DB6A30048661321619D6BE1039643299B583BA27DADD0E74EF2D7D545E
 游戏根目录/qol_log.cfg                                          16  6B01F5E11BCFDF86306913348A0D8FD892213E6566CE0FEAAF03415FDF4B2BFA
 游戏根目录/steam_api64.dll                                  178176  79FEC8DA6E11C62A9B60DF5B6D6B765E9728B1B4799366DE660295E9F2E4D52F
 游戏根目录/steam_api64_org.dll                              317080  E3FE06E2D802C2F753AEB46869E2AF898F34715CE85F08001456FD8A80ECD21E
 ------------------------------------------------------------------------------------------------
-共 26 个文件，合计 1,575,589 字节
+共 26 个文件，合计 1,578,154 字节
 
 说明：
   install.bat          = 一键安装（自动定位游戏目录 / 备份原版 / 旧版让位 / 复制 / 校验）
