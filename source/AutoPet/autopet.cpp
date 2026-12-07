@@ -181,8 +181,14 @@ namespace rva {
     // ---- v0.3.0 新增：原生结算函数（AOB + 脚本锚点交叉验证） ----
     // LOVE_SETTER：ScriptCommand::LivestockSetLoveRate 交叉验证（v1.20: 0x4AE4E7 调用 -> 0x2A0D50）
     static volatile uintptr_t LOVE_SETTER = 0x2AB660;   // 20261028: AOB 0/64 唯一命中
-    // RATE_MODIFIER：ScriptCommand::LivestockGetLoveRate 交叉验证（v1.20: 0x4AE4BE 调用 -> 0x13B2C0）
-    static volatile uintptr_t RATE_MODIFIER = 0x13EDB0;  // 20261028: AOB 二候选深比对 1/236 定案(0x13DC40 为 89/236 排除)
+    // RATE_MODIFIER：ScriptCommand::LivestockGetLoveRate
+    // v1.32 实证（2026-12-07）：调用点 0x4C741E `call 0x13EEA0`，前后语义为
+    //   rax = f(playerStatus, 11) → lea ecx,[rax+0x64] → imul(÷100) → add edx,[rdi+0x300] → loveSetter
+    // 之前填的 0x13EDB0 是**同模板的另一个实例**：prologue（含栈 cookie 校验）与 0x13EEA0
+    // 除 disp32 外逐字节相同，所以旧的 9 字节 prologue 校验照样能过，但调的是错的函数，
+    // 返回垃圾 → scaledDelta 越界 → 静默 return False → HUD 显示「已抚摸 0/N」。
+    // 教训：prologue 撞车时，只能靠**调用点语义**定案，字节签名只能证明「没跑偏到别的段」。
+    static volatile uintptr_t RATE_MODIFIER = 0x13EEA0;
     // STATUS_SETTER：map 写入语义（写 status+0x10 的 "caress" 键），16 字节签名 + prologue 验证
     static volatile uintptr_t STATUS_SETTER = 0x15CD40;  // 20261028: AOB 0/64 唯一命中
 }
@@ -645,7 +651,11 @@ static void LogSettleCtxFail(const char* why) {
 
 // 原生结算：love setter + caress 标记（全程不碰 foodNum_）
 static bool SettlePet(PetCandidate* c) {
-    if (!c || !c->status) return false;
+    if (!c || !c->status) {
+        static int s_n1 = 0;
+        if (s_n1 < 3) { ++s_n1; Log("[Pet] settle: 候选为空 (c=%p status=%p)", (void*)c, c ? c->status : nullptr); }
+        return false;
+    }
     if (!G::loveSetter || !G::statusSetter || !G::rateModifier) {
         Log("[Pet] 原生结算函数未就绪 (love=%p status=%p rate=%p)",
             (void*)G::loveSetter, (void*)G::statusSetter, (void*)G::rateModifier);
@@ -691,8 +701,21 @@ static bool SettlePet(PetCandidate* c) {
         return false;
     }
     int32_t modifier = static_cast<int32_t>(modifierResult);
+    // v0.6.15-diag: rateModifier 返回值是「摸不动」最隐蔽的原因——
+    // 若函数签名/地址不符，返回的 int64 低位是垃圾，下面 scaledDelta 会越界而静默 return。
+    {
+        static int s_modN = 0;
+        if (s_modN < 5) {
+            ++s_modN;
+            Log("[Pet] rateModifier raw=%lld (int32=%d)",
+                (long long)modifierResult, modifier);
+        }
+    }
     int64_t scaledDelta = (static_cast<int64_t>(modifier) + 100) * 5;
-    if (scaledDelta < -2147483647LL - 1 || scaledDelta > 2147483647LL) return false;
+    if (scaledDelta < -2147483647LL - 1 || scaledDelta > 2147483647LL) {
+        Log("[Pet] scaledDelta 越界：modifier=%d → 放弃本次结算", modifier);
+        return false;
+    }
     int effectiveDelta = static_cast<int>(scaledDelta) / 100;
 
     // v0.6.0: gain_mult 好感倍率（热参数，1..100 钳制；1=原生原值）
@@ -701,13 +724,19 @@ static bool SettlePet(PetCandidate* c) {
     if (gainMult > 100) gainMult = 100;
     if (gainMult != 1) {
         int64_t boosted = static_cast<int64_t>(effectiveDelta) * gainMult;
-        if (boosted < -2147483647LL - 1 || boosted > 2147483647LL) return false;
+        if (boosted < -2147483647LL - 1 || boosted > 2147483647LL) {
+            Log("[Pet] gain_mult 放大越界：delta=%d x%d", effectiveDelta, gainMult);
+            return false;
+        }
         effectiveDelta = static_cast<int>(boosted);
     }
 
     int loveBefore = c->love;
     int64_t requestedLove = static_cast<int64_t>(loveBefore) + effectiveDelta;
-    if (requestedLove < -2147483647LL - 1 || requestedLove > 2147483647LL) return false;
+    if (requestedLove < -2147483647LL - 1 || requestedLove > 2147483647LL) {
+        Log("[Pet] love 越界：%d + %d", loveBefore, effectiveDelta);
+        return false;
+    }
 
     // 写好感（原生 love setter）
     __try {
@@ -902,16 +931,19 @@ static bool AutoPetTickImpl(int* outCount = nullptr) {
     }
 
     int settled = 0;
+    int skippedCaress = 0, skippedSettled = 0, failed = 0;
     for (int i = 0; i < n; i++) {
         // 已抚摸过（caress=1）跳过
-        if (candidates[i].caress == 1) continue;
+        if (candidates[i].caress == 1) { ++skippedCaress; continue; }
         // v0.6.15: 本日已结算过（caress 可能写入失败）→ 不重复加成
         if (G::settledDayId == G::lastDayId &&
-            G::settledUids.count(candidates[i].uniqueId)) continue;
+            G::settledUids.count(candidates[i].uniqueId)) { ++skippedSettled; continue; }
         if (SettlePet(&candidates[i])) {
             ++settled;
             G::settledUids.insert(candidates[i].uniqueId);
             G::settledDayId = G::lastDayId;
+        } else {
+            ++failed;
         }
     }
 
@@ -924,9 +956,10 @@ static bool AutoPetTickImpl(int* outCount = nullptr) {
         if (caress == 1) g_petHudPetted++;
     }
     PetHudUpdate();
-    if (settled > 0) {
-        Log("[autopet] 本轮抚摸 %d/%d 只（其余 caress=1 或已结算）", settled, n);
-    }
+    // v0.6.15: 无条件汇总一行（每次扫描才一次，不会刷屏）——
+    // 之前只有 settled>0 才打，导致「一只都没摸成」时日志完全空白。
+    Log("[autopet] 本轮扫描 候选=%d 成功=%d 失败=%d 跳过(caress=1)=%d 跳过(已结算)=%d HUD=%d/%d",
+        n, settled, failed, skippedCaress, skippedSettled, g_petHudPetted, g_petHudTotal);
     return true;
 }
 
