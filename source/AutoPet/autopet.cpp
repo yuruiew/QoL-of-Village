@@ -134,9 +134,9 @@
 #endif
 
 // ============================================================
-// 版本常量（build 25311578 / v1.20）
+// 版本常量（build 26775982 / v1.32）
 // ============================================================
-static constexpr const char* AUTOPET_VERSION = "v0.6.3";
+static constexpr const char* AUTOPET_VERSION = "v0.6.14+fix1207";
 
 // 逆向定位的 RVA（build 25311578）
 namespace rva {
@@ -231,6 +231,23 @@ namespace G {
     int64_t lastDayId = -1;  // v0.5.1: 上次扫描的游戏天数，-1=首次
     int64_t firstScanDelayTicks = 0;  // v0.5.1: 进游戏后延迟首次扫描（等场景加载）
     int64_t eveningRescanDoneDay = -1;  // v0.6.9: 已完成 17:15 补扫的 dayId（-1=从未）
+
+    // v0.6.15: 首次扫描「空表不锁定」重试计数。
+    // 根因：进存档瞬间 GetWorldContext 的地图链已就绪，但 livestockList 仍是空的
+    // （存档异步填充），旧版在这种情况下照样 latch lastDayId，导致当天再也不扫描，
+    // 用户表现为「自动抚摸完全没生效」。现在空表最多重试 kFirstScanEmptyRetry 次
+    // （约 10 分钟）才判定本存档真的没有家畜。
+    int firstScanEmptyRetry = 0;
+    static constexpr int kFirstScanEmptyRetry = 120;   // 120 × 5s = 10 分钟
+
+    // v0.6.15: 同日周期性幂等补扫（只摸 caress==0）。替代旧的「仅 17:15 一次」，
+    // 覆盖进游戏晚、当天新买/新孵化动物两种场景。
+    int64_t sameDayScanCounter = 0;
+    static constexpr int64_t kSameDayRescanPeriod = 96;  // 96 × 5s ≈ 8 分钟现实时间
+
+    // v0.6.15: 本日已结算 UID 集合——即使 caress 写入失败也不会重复加成
+    std::unordered_set<uint64_t> settledUids;
+    int64_t settledDayId = -1;
 
     // ---- v0.3.0 原生结算函数 ----
     // int64_t (__fastcall*)(void* playerStatus, int mode)
@@ -618,6 +635,14 @@ static int CollectNearbyLivestock(void* save, const float* playerPos,
     return n;
 }
 
+// v0.6.15: 结算上下文失败的限次日志（前 3 次），避免周期补扫刷屏
+static void LogSettleCtxFail(const char* why) {
+    static int s_n = 0;
+    if (s_n >= 3) return;
+    ++s_n;
+    Log("[Pet] 结算上下文不可用：%s%s", why, s_n >= 3 ? "（后续同因不再记录）" : "");
+}
+
 // 原生结算：love setter + caress 标记（全程不碰 foodNum_）
 static bool SettlePet(PetCandidate* c) {
     if (!c || !c->status) return false;
@@ -628,17 +653,34 @@ static bool SettlePet(PetCandidate* c) {
     }
 
     // 玩家 status（计算好感倍率用）
+    // v0.6.15: 旧版这里静默 return，排查时完全看不出原因（日志只有「首次扫描」一行）。
+    // 改为限次日志（前 3 次），避免周期补扫时刷屏。
     void* playerStatus = nullptr;
     {
         void** rootSlot = (void**)(G::base + rva::GAME_ROOT);
-        if (!IsReadable(rootSlot, sizeof(void*))) return false;
+        if (!IsReadable(rootSlot, sizeof(void*))) {
+            LogSettleCtxFail("rootSlot 不可读");
+            return false;
+        }
         void* root = *rootSlot;
-        if (!root) return false;
+        if (!root) {
+            LogSettleCtxFail("root 为空（未进存档）");
+            return false;
+        }
         void* player = nullptr;
-        if (!ReadPtr(root, rva::ROOT_PLAYER_OFFSET, &player)) return false;
-        if (!ReadPtr(player, rva::PLAYER_OBJECT_STATUS_OFFSET, &playerStatus)) return false;
+        if (!ReadPtr(root, rva::ROOT_PLAYER_OFFSET, &player)) {
+            LogSettleCtxFail("root+0x208 save 不可读");
+            return false;
+        }
+        if (!ReadPtr(player, rva::PLAYER_OBJECT_STATUS_OFFSET, &playerStatus)) {
+            LogSettleCtxFail("save+0x32B8 playerStatus 不可读");
+            return false;
+        }
     }
-    if (!playerStatus) return false;
+    if (!playerStatus) {
+        LogSettleCtxFail("playerStatus 为空");
+        return false;
+    }
 
     // 倍率（BigL233 同款：RateModifier(playerStatus, 11)）
     int64_t modifierResult = 0;
@@ -838,7 +880,8 @@ static void PetHudPump() {
 // 每帧逻辑
 // ============================================================
 // v0.5.5: 返回 false = 列表瞬态不可读（调用方应稍后重试，勿 latch 天数）
-static bool AutoPetTickImpl() {
+static bool AutoPetTickImpl(int* outCount = nullptr) {
+    if (outCount) *outCount = -1;
     if (!G::vtableVerified || !G::livestockVtable) return false;
 
     WorldContext ctx = {};
@@ -852,17 +895,24 @@ static bool AutoPetTickImpl() {
     if (n < 0) {
         return false;  // v0.5.5: 列表瞬态不可读，重试
     }
+    if (outCount) *outCount = n;
     if (n == 0) {
-        g_petHudTotal = 0;
-        g_petHudPetted = 0;
-        PetHudUpdate();
+        // v0.6.15: 空表不再弹 0/0 HUD（那是噪音，也会误导用户以为功能异常）
         return true;   // 无动物（合法状态）
     }
 
+    int settled = 0;
     for (int i = 0; i < n; i++) {
         // 已抚摸过（caress=1）跳过
         if (candidates[i].caress == 1) continue;
-        SettlePet(&candidates[i]);
+        // v0.6.15: 本日已结算过（caress 可能写入失败）→ 不重复加成
+        if (G::settledDayId == G::lastDayId &&
+            G::settledUids.count(candidates[i].uniqueId)) continue;
+        if (SettlePet(&candidates[i])) {
+            ++settled;
+            G::settledUids.insert(candidates[i].uniqueId);
+            G::settledDayId = G::lastDayId;
+        }
     }
 
     // v0.5.4: HUD 统计——结算后重新读 caress 状态，统计实际已摸数量
@@ -874,6 +924,9 @@ static bool AutoPetTickImpl() {
         if (caress == 1) g_petHudPetted++;
     }
     PetHudUpdate();
+    if (settled > 0) {
+        Log("[autopet] 本轮抚摸 %d/%d 只（其余 caress=1 或已结算）", settled, n);
+    }
     return true;
 }
 
@@ -977,6 +1030,7 @@ public:
         int hour = (int)((rawSecond / 3600 + 7) % 24);
         if (hour < rva::SCAN_HOUR_FROM || hour > rva::SCAN_HOUR_TO) return;
         int minute = (int)((rawSecond / 60) % 60);  // v0.6.9: 17:15 触发需分钟位
+        (void)minute;  // v0.6.15: 补扫改为周期制，分钟位仅保留未来扩展
 
         int64_t dayId = rawSecond / rva::SECONDS_PER_DAY;
 
@@ -987,22 +1041,40 @@ public:
                 return;
             }
             // v0.5.5: 瞬态失败不 latch，下轮（5s 后）重试
-            if (!AutoPetTickImpl()) return;
+            int count = -1;
+            if (!AutoPetTickImpl(&count)) return;
+            // v0.6.15: 空表不锁定——存档的 livestockList 可能尚未填充完
+            // （GetWorldContext 的地图链先就绪，动物列表后补齐）。
+            // 旧版在这里直接 latch，导致当天再也不扫描，表现为「功能没生效」。
+            if (count == 0 && G::firstScanEmptyRetry < G::kFirstScanEmptyRetry) {
+                G::firstScanEmptyRetry++;
+                if (G::firstScanEmptyRetry == 1 || G::firstScanEmptyRetry % 12 == 0) {
+                    Log("[autopet] 首扫空表（家畜列表未就绪），第 %d 次重试",
+                        G::firstScanEmptyRetry);
+                }
+                return;
+            }
             G::lastDayId = dayId;
-            Log("[autopet] 首次扫描 dayId=%lld", (long long)dayId);
+            G::settledDayId = dayId;   // v0.6.15: 首扫已结算的 UID 归到当天
+            Log("[autopet] 首次扫描 dayId=%lld 家畜=%d（空表重试 %d 次）",
+                (long long)dayId, count, G::firstScanEmptyRetry);
             return;
         }
 
-        // 同一天：默认不扫描；v0.6.9 补扫时机=每天 17:15 单次（用户拍板 2026-10-05，
-        // 原 19:00）。白天新买/新孵化动物当天 caress=0，仅跨日触发摸不到；
-        // 17:15 后首个 5s tick 补摸一次，幂等：caress=1 跳过，只摸新增。
+        // 同一天：v0.6.15 改为周期性幂等补扫（默认 ~8 分钟现实时间一次）。
+        // 只摸 caress=0 的动物，幂等无副作用；覆盖三种旧版覆盖不到的场景：
+        //   1) 进游戏时已过 17:15（旧版只在 17:15 补扫一次，错过就整天不摸）
+        //   2) 当天新买 / 新孵化的动物
+        //   3) 首扫刚好撞上列表未就绪
         if (dayId == G::lastDayId) {
-            if (hour < 17 || (hour == 17 && minute < 15)) return;
-            if (G::eveningRescanDoneDay == dayId) return;  // 今天已补扫
-            if (!AutoPetTickImpl()) return;  // 幂等：caress=1 跳过，只摸新动物
-            G::eveningRescanDoneDay = dayId;
-            Log("[autopet] 17:15 补扫 dayId=%lld（幂等，只摸新增）",
-                (long long)dayId);
+            if (hour < rva::SCAN_HOUR_FROM || hour > rva::SCAN_HOUR_TO) return;
+            if (++G::sameDayScanCounter < G::kSameDayRescanPeriod) return;
+            G::sameDayScanCounter = 0;
+            int count = -1;
+            if (!AutoPetTickImpl(&count)) return;  // 瞬态失败：下轮再试
+            if (count > 0 && G::eveningRescanDoneDay != dayId) {
+                G::eveningRescanDoneDay = dayId;
+            }
             return;
         }
 
@@ -1012,15 +1084,21 @@ public:
             Log("[autopet] dayId 回退 %lld -> %lld，重置基准",
                 (long long)G::lastDayId, (long long)dayId);
             G::lastDayId = dayId;
+            G::settledUids.clear();
+            G::settledDayId = -1;
             return;
         }
 
         // 跨日了！执行抚摸（caress 已被原生重置为 0）
         // v0.5.5: 扫描瞬态失败不 latch lastDayId，5s 后重试（防漏摸整天）
-        if (!AutoPetTickImpl()) return;
+        G::settledUids.clear();          // v0.6.15: 跨日清空已结算集合
+        G::settledDayId = -1;
+        G::firstScanEmptyRetry = 0;
+        int count = -1;
+        if (!AutoPetTickImpl(&count)) return;
         G::lastDayId = dayId;
-        Log("[autopet] 检测到跨日 dayId %lld -> %lld，执行抚摸",
-            (long long)(dayId - 1), (long long)dayId);
+        Log("[autopet] 检测到跨日 dayId %lld -> %lld，执行抚摸（家畜=%d）",
+            (long long)(dayId - 1), (long long)dayId, count);
     }
 };
 
@@ -1090,7 +1168,7 @@ extern "C" __declspec(dllexport) void mod_init(void) {
     qol::obs::EventF(1, 2500, L"[AutoPet] \u5DF2\u542F\u7528 \u00B7 \u72B6\u6001\u63D0\u793A\u5DF2\u63A5\u5165");
     // v-local：游戏版本闸门（village.exe 非 v1.20 build 25311578 则不启用）
     if (!qol::ExeBuildSupported()) {
-        Log("[AutoPet] 游戏版本不匹配（非 v1.20 build 25311578）→ 本 MOD 不启用\n");
+        Log("[AutoPet] 游戏版本不匹配（非 v1.32 build 26775982）→ 本 MOD 不启用\n");
         return;
     }
     Log("[autopet] mod_init() called");
@@ -1168,7 +1246,7 @@ BOOL APIENTRY DllMain(HMODULE h, DWORD reason, LPVOID /*lpReserved*/) {
     if (reason == DLL_PROCESS_ATTACH) {
         g_autopetModule = h;  // v0.5.0: HUD 需要模块句柄
         qol::SetLogName("autopet");
-        Log("[autopet] DllMain attach \u2014 %s build 25311578", AUTOPET_VERSION);
+        Log("[autopet] DllMain attach \u2014 %s build 26775982", AUTOPET_VERSION);
         g_feature.SafeInit();
         SetProcessDPIAware();  // 高 DPI 下 HUD 坐标对齐（避免模糊/偏移）
     } else if (reason == DLL_PROCESS_DETACH) {
