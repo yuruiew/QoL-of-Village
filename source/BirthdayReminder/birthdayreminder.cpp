@@ -691,7 +691,7 @@ BOOL APIENTRY DllMain(HMODULE hModule, DWORD reason, LPVOID) {
         g_running = 1;
         g_hHud    = CreateThread(nullptr, 0, HudThread, nullptr, 0, nullptr);
         g_hWorker = CreateThread(nullptr, 0, WorkerThread, nullptr, 0, nullptr);
-        Log("[br] BirthdayReminder v1.2.0 loaded; base=%p\n",
+        Log("[br] BirthdayReminder v1.2.1 loaded; base=%p\n",
             reinterpret_cast<void*>(g_exeBase));
     } else if (reason == DLL_PROCESS_DETACH) {
         qol::obs::Shutdown();  // v1.6.x: 解观测层映射（仅本 DLL 视图）

@@ -259,17 +259,25 @@ static bool __fastcall PlacementDetour(void* mapInformation, u64 position,
     if (pendingKind == GimmickKind::Scarecrow ||
         pendingKind == GimmickKind::Sprinkler) {
         g_pendingPlacementKind = pendingKind;
-        Log("[Scarecrow] placement begin kind=%d position=0x%llx\n",
-            static_cast<int>(pendingKind),
-            static_cast<unsigned long long>(position));
     }
 
     bool result = g_originalPlacement(mapInformation, position, targetStatusRef,
                                        option, statusVector, errorCode);
 
     if (g_pendingPlacementKind != GimmickKind::Unresolved) {
-        Log("[Scarecrow] placement end kind=%d result=%d\n",
-            static_cast<int>(g_pendingPlacementKind), result ? 1 : 0);
+        // v1.32 降噪：拖动放置预览会每帧调本函数，原来 begin/end 各打一行，
+        // 一局下来日志 1.8 MB / 5.4 万行。改为「结果变化或距上次 ≥1s」才记录一行。
+        static ULONGLONG s_logAt = 0;
+        static int s_logKind = -1, s_logResult = -1;
+        const int kind = static_cast<int>(g_pendingPlacementKind);
+        const int res = result ? 1 : 0;
+        const ULONGLONG now = GetTickCount64();
+        if (kind != s_logKind || res != s_logResult || now - s_logAt >= 1000) {
+            Log("[Scarecrow] placement kind=%d result=%d\n", kind, res);
+            s_logKind = kind;
+            s_logResult = res;
+            s_logAt = now;
+        }
         g_pendingPlacementKind = GimmickKind::Unresolved;
     }
 

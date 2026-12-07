@@ -204,9 +204,9 @@ static bool PackageHashFile(const wchar_t* path, unsigned char output[32],
 }
 
 // ============================================================
-// VerifyExeBuild —— village.exe build 25640656（2026-10-27 免费更新2）指纹
-// exe size=18438664, SHA-256=979AEBE31B42D181EE92E9DB0086F22F
-//                   65F2213029471A50723F61EAA93119A5（Python hashlib 实算）
+// VerifyExeBuild —— village.exe build 26775982（v1.32）指纹
+// exe size=18455560, SHA-256=A9076F80C1963102D7DA1A2630E005AD
+//                   346F09FE8F7C6B0DE2A47B94489024EF（Python hashlib 实算）
 // 指纹不匹配时整体禁用巡检（fail-safe，游戏更新后等待版本适配）
 // ============================================================
 #include <bcrypt.h>
@@ -223,7 +223,7 @@ static bool VerifyExeBuild() {
     }
 
     LARGE_INTEGER fileSize;
-    if (!GetFileSizeEx(hFile, &fileSize) || fileSize.QuadPart != 18438664) {
+    if (!GetFileSizeEx(hFile, &fileSize) || fileSize.QuadPart != 18455560) {
         CloseHandle(hFile);
         return false;
     }
@@ -252,17 +252,17 @@ static bool VerifyExeBuild() {
     BCryptDestroyHash(hHash);
     BCryptCloseAlgorithmProvider(hAlg, 0);
 
-    // build 25640656 (2026-10-27 免费更新2) SHA-256
+    // build 26775982 (v1.32) SHA-256
     static const unsigned char expected[32] = {
-        0x97, 0x9A, 0xEB, 0xE3, 0x1B, 0x42, 0xD1, 0x81,
-        0xEE, 0x92, 0xE9, 0xDB, 0x00, 0x86, 0xF2, 0x2F,
-        0x65, 0xF2, 0x21, 0x30, 0x29, 0x47, 0x1A, 0x50,
-        0x72, 0x3F, 0x61, 0xEA, 0xA9, 0x31, 0x19, 0xA5
+        0xA9, 0x07, 0x6F, 0x80, 0xC1, 0x96, 0x31, 0x02,
+        0xD7, 0xDA, 0x1A, 0x26, 0x30, 0xE0, 0x05, 0xAD,
+        0x34, 0x6F, 0x09, 0xFE, 0x8F, 0x7C, 0x6B, 0x0D,
+        0xE2, 0xA4, 0x7B, 0x94, 0x48, 0x90, 0x24, 0xEF
     };
 
     bool match = memcmp(hash, expected, sizeof(hash)) == 0;
     if (match) {
-        Log("[SaveGuard] village.exe verified: build 25640656\n");
+        Log("[SaveGuard] village.exe verified: build 26775982\n");
     } else {
         Log("[SaveGuard] village.exe SHA-256 mismatch; patrol disabled safely\n");
     }
@@ -287,7 +287,7 @@ extern "C" __declspec(dllexport) void mod_init(void) {
     LogOpen("saveguard");
     qol::obs::Init(nullptr);  // v1.6.x: 统一观测层接入
     qol::obs::SetInt("saveguard", "ready", 0);
-    Log("[SaveGuard] mod_init — build 25640656 v1.30 v1.3.18 (硬化表[0x5F019C]·崩源=已完成且(缺itemID键/id=0|id不在全局注册表)·v1.3.18 崩源查表 accessor 0x2A430→0x2C720 修正(误清树液提取器根因)+ctx空表保险丝)\n");
+    Log("[SaveGuard] mod_init — build 26775982 v1.32 v1.3.18（备份/校验启用；save_repair 未适配已禁用）\n");
 
     g_module = GetModuleHandleW(nullptr);
 
@@ -307,17 +307,26 @@ extern "C" __declspec(dllexport) void mod_init(void) {
     qol::obs::SetInt("saveguard", "patrolReady", patrolReady ? 1 : 0);
 
     // v1.1.0 运行时净化初始化（函数绑定 + 环境取证；exe 门禁已验）
-    InitSaveRepair();
+    // ------------------------------------------------------------
+    // v1.32 适配说明（2026-12-07）：save_repair.inl 内部仍然全部是 v1.20 的 RVA
+    // （SR_GAME_ROOT_RVA 0x111CC90 / SR_REGISTRY_LOOKUP_RVA 0x2C720 / 崩源 0x5D9022 …），
+    // 而且 InitSaveRepair() 会往 0x5D9022 写「空崩点硬化补丁」——在 v1.32 的 exe 上
+    // 那里是别的函数，写下去等于破坏游戏代码。
+    // 因此本版本**只启用备份/校验模块**（save_guard.inl，自述「不依赖任何游戏 RVA」），
+    // 净化模块整体禁用，等 RVA 重新定位后再放开。
+    Log("[SaveGuard] save_repair 未适配 v1.32（内含 v1.20 RVA 与 0x5D9022 补丁）→ 已禁用，仅启用备份/校验\n");
+    qol::obs::SetInt("saveguard", "repairEnabled", 0);
 
     qol::obs::SetInt("saveguard", "ready", 1);
-    qol::obs::EventF(1, 2500, L"[SaveGuard] 已加载：观测层接入（巡检+净化就绪）");
+    qol::obs::EventF(1, 2500, L"[SaveGuard] 已加载：存档快照备份 + SHA-256 校验就绪");
 }
 
 extern "C" __declspec(dllexport) void mod_tick(void) {
     // 每帧调用 PumpSaveGuard，内部按轮询节流执行巡检
     PumpSaveGuard();
-    // v1.1.0 净化泵（节流状态机，主线程直调原生函数序列）
-    if (g_supportedExe) PumpSaveRepair();
+    // v1.32: 净化泵已禁用（save_repair.inl 未适配，见 mod_init 注释）。
+    // 保留调用点在，等 RVA 重定位完成后再放开，不要直接删。
+    // if (g_supportedExe) PumpSaveRepair();
 }
 
 BOOL APIENTRY DllMain(HMODULE hMod, DWORD reason, LPVOID /*lpReserved*/) {

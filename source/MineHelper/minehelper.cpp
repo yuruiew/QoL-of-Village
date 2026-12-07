@@ -279,7 +279,21 @@ static void MineHelperTick() {
         Log("[mine] fb SEH (fb=%p), restore\n", (void*)fb);
         return;
     }
-    Log("[mine] base=%p save=%p lvl=%p b=%u x=%u\n", base, save, levelObj, b, x);
+    // v1.32 降噪：本函数每 ~100ms 跑一次，原来无条件打一行，
+    // 一局下来 1.4 MB / 2.9 万行。改为「对象或数值变化，或距上次 ≥30s」才记录。
+    {
+        static ULONGLONG s_logAt = 0;
+        static void* s_logLvl = nullptr;
+        static u32 s_logB = 0xFFFFFFFFu, s_logX = 0xFFFFFFFFu;
+        const ULONGLONG now = GetTickCount64();
+        if (levelObj != s_logLvl || b != s_logB || x != s_logX || now - s_logAt >= 30000) {
+            Log("[mine] base=%p save=%p lvl=%p b=%u x=%u\n", base, save, levelObj, b, x);
+            s_logLvl = levelObj;
+            s_logB = b;
+            s_logX = x;
+            s_logAt = now;
+        }
+    }
     // v1.0.12-diag: b==0 时 dump lvl 前 0x80 字节（60s 限频）——
     // 验证 v1.20 下 +0x3C/+0x34 偏移是否漂移（用户在矿洞时此 dump 可定位真实字段）
     if (b == 0) {

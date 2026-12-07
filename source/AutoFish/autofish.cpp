@@ -1698,7 +1698,7 @@ extern "C" __declspec(dllexport) void mod_init(void) {
         Log("[AutoFish] 游戏版本不匹配（非 v1.20 build 25311578）→ 本 MOD 不启用\n");
         return;
     }
-    Log("[AutoFish] mod_init 开始 (v1.6.8 v1.20)");
+    Log("[AutoFish] mod_init 开始 (v1.6.10 v1.32)");
     HotConfig_Register("autofish", (void*)&RVA_FISHING_COMMON_EXIT, "RVA_FISHING_COMMON_EXIT", HOT_RVA, 0x21D036);
     HotConfig_Register("autofish", (void*)&RVA_FISHING_COMMON_EXIT_CONTINUE, "RVA_FISHING_COMMON_EXIT_CONTINUE", HOT_RVA, 0x21D03D);
     HotConfig_Register("autofish", (void*)&RVA_FISHING_UPDATE_EPILOGUE, "RVA_FISHING_UPDATE_EPILOGUE", HOT_RVA, 0x21D0B1);
