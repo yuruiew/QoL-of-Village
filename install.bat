@@ -1,7 +1,7 @@
 @echo off
 chcp 936 >nul 2>&1
 setlocal enabledelayedexpansion
-title 静谧田园 QoL Mod 套件 v1.32 - 安装器
+title 静谧田园 QoL Mod 套件 v1.33 - 安装器
 
 set "PACK=%~dp0"
 if "%PACK:~-1%"=="\" set "PACK=%PACK:~0,-1%"
@@ -10,8 +10,8 @@ set "GAME="
 set "MODLIST=AutoFish AutoPet BirthdayReminder HuntOneShot MineHelper ModManager MonsterMark SaveGuard Scarecrow"
 
 echo ==========================================================
-echo    静谧田园 QoL Mod 套件 v1.32  ^|  安装器
-echo    适用：build 26775982（village.exe 18,455,560 字节）
+echo    静谧田园 QoL Mod 套件 v1.33  ^|  安装器
+echo    适用：build 27130486（village.exe 18,455,560 字节）
 echo ==========================================================
 echo.
 
@@ -36,13 +36,13 @@ if not exist "%GAME%\village.exe" goto :err_badexe
 for %%I in ("%GAME%\village.exe") do set "SZ=%%~zI"
 if "%SZ%"=="%EXE_SIZE%" goto :ver_ok
 echo [警告] village.exe 大小 %SZ% 字节，不是预期的 %EXE_SIZE% 字节。
-echo        说明游戏不是 build 26775982，本套 Mod 的地址是按该版本定位的，
+echo        说明游戏不是 build 27130486，本套 Mod 的地址是按该版本定位的，
 echo        装上去大概率不生效，少数情况下可能崩溃。
 echo.
 choice /c YN /n /m "  仍要继续安装吗？[Y=继续 / N=退出] "
 if errorlevel 2 goto :abort
 :ver_ok
-echo [校验] 版本指纹匹配 build 26775982
+echo [校验] 版本指纹匹配 build 27130486
 echo.
 
 rem ============ 3. 确认游戏未运行 ============

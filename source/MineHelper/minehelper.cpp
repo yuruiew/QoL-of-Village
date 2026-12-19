@@ -100,10 +100,10 @@ using u8  = std::uint8_t;
 // ============================================================
 
 // ---- patch 目标 RVA ----
-static volatile uintptr_t RVA_MINE_CMP_IMM = 0x1ADECD;  // cmp [rdi+0x3C], imm8 的 imm8
-static volatile uintptr_t RVA_MINE_JNE1    = 0x1ADECE;  // jne1（6B：0F 85 rel32）
-static volatile uintptr_t RVA_MINE_JNE2    = 0x1ADED8;  // jne2（6B：0F 85 rel32）
-static volatile uintptr_t RVA_CLOCK_LEA    = 0x10CACE;  // mov rax,[rip+..]（引全局指针）
+static volatile uintptr_t RVA_MINE_CMP_IMM = 0x1adb0d;  // cmp [rdi+0x3C], imm8 的 imm8
+static volatile uintptr_t RVA_MINE_JNE1    = 0x1adb0e;  // jne1（6B：0F 85 rel32）
+static volatile uintptr_t RVA_MINE_JNE2    = 0x1adb18;  // jne2（6B：0F 85 rel32）
+static volatile uintptr_t RVA_CLOCK_LEA    = 0x10c70e;  // mov rax,[rip+..]（引全局指针）
 
 // ---- clock 读链偏移（三级解引用，与原版 get_level_obj 一致）----
 //   g   = *[clock]               // 第一级
@@ -449,10 +449,10 @@ BOOL APIENTRY DllMain(HMODULE hModule, DWORD reason, LPVOID) {
         Log("[MineHelper] 游戏版本不匹配（非 v1.20 build 25311578）→ 本 MOD 不启用\n");
         return TRUE;
     }
-        HotConfig_Register("minehelper", (void*)&RVA_MINE_CMP_IMM, "RVA_MINE_CMP_IMM", HOT_RVA, 0x1ACACD);
-        HotConfig_Register("minehelper", (void*)&RVA_MINE_JNE1,    "RVA_MINE_JNE1",    HOT_RVA, 0x1ACACE);
-        HotConfig_Register("minehelper", (void*)&RVA_MINE_JNE2,    "RVA_MINE_JNE2",    HOT_RVA, 0x1ACAD8);
-        HotConfig_Register("minehelper", (void*)&RVA_CLOCK_LEA,    "RVA_CLOCK_LEA",    HOT_RVA, 0xE2EA3);
+        HotConfig_Register("minehelper", (void*)&RVA_MINE_CMP_IMM, "RVA_MINE_CMP_IMM", HOT_RVA, 0x1adb0d);
+        HotConfig_Register("minehelper", (void*)&RVA_MINE_JNE1,    "RVA_MINE_JNE1",    HOT_RVA, 0x1adb0e);
+        HotConfig_Register("minehelper", (void*)&RVA_MINE_JNE2,    "RVA_MINE_JNE2",    HOT_RVA, 0x1adb18);
+        HotConfig_Register("minehelper", (void*)&RVA_CLOCK_LEA,    "RVA_CLOCK_LEA",    HOT_RVA, 0x10c70e);
         HotConfig_Register("minehelper", (void*)&CLOCK_OBJ_0x208,    "CLOCK_OBJ_0x208",    HOT_RVA, 0x208);
         HotConfig_Register("minehelper", (void*)&CLOCK_FLOOR_0x34E0, "CLOCK_FLOOR_0x34E0", HOT_RVA, 0x34E8);
         HotConfig_Register("minehelper", (void*)&CLOCK_B_OFF,        "CLOCK_B_OFF",        HOT_RVA, 0x3C);
@@ -473,7 +473,7 @@ BOOL APIENTRY DllMain(HMODULE hModule, DWORD reason, LPVOID) {
         // v1.0.7: 不再启动时恒 NOP jne2，改为进矿洞时才 patch、出洞恢复
         HANDLE hThread = CreateThread(nullptr, 0, MineHelperLoop, nullptr, 0, nullptr);
         if (hThread) CloseHandle(hThread);  // v1.0.8: 句柄清理
-        Log("[mine] loaded v1.0.21; base=%p\n", reinterpret_cast<void*>(g_exeBase));
+        Log("[mine] loaded v1.0.23; base=%p\n", reinterpret_cast<void*>(g_exeBase));
     } else if (reason == DLL_PROCESS_DETACH) {
         qol::obs::Shutdown();  // v1.6.x: 解观测层映射（仅本 DLL 视图）
         g_running = 0;

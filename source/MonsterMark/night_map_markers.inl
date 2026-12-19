@@ -10,93 +10,93 @@
 // never synthetic markers.  No stamp is appended, serialized, or written to a
 // save file.
 
-static volatile uintptr_t RVA_NIGHT_MAP_REDRAW = 0x303980;
-static volatile uintptr_t RVA_NIGHT_MAP_INITIALIZER_CALL = 0x2FFB64;
-static volatile uintptr_t RVA_NIGHT_MAP_VECTOR_READ = 0x3039EC;
-static volatile uintptr_t RVA_NIGHT_MAP_VECTOR_RANGE_LOAD = 0x3039FA;
-static volatile uintptr_t RVA_NIGHT_MAP_TASK_VTABLE = 0xE60CA0;
-static volatile uintptr_t RVA_NIGHT_MAP_TASK_COL = 0xEFCC80;
-static volatile uintptr_t RVA_NIGHT_MAP_TASK_TYPE = 0x10B8C08;
+static volatile uintptr_t RVA_NIGHT_MAP_REDRAW = 0x3035c0;
+static volatile uintptr_t RVA_NIGHT_MAP_INITIALIZER_CALL = 0x2ff7a4;
+static volatile uintptr_t RVA_NIGHT_MAP_VECTOR_READ = 0x30362c;
+static volatile uintptr_t RVA_NIGHT_MAP_VECTOR_RANGE_LOAD = 0x30363a;
+static volatile uintptr_t RVA_NIGHT_MAP_TASK_VTABLE = 0xe60cf8;
+static volatile uintptr_t RVA_NIGHT_MAP_TASK_COL = 0xefcb48;
+static volatile uintptr_t RVA_NIGHT_MAP_TASK_TYPE = 0x10b8fb8;
 // 该常量仅用于 self-check 的 mapTaskVtable[29] 一致性。新版该槽由旧 thunk
 // （lea rax,[rip+X]; ret）改指真实实现，故取"新 vtable 的 slot29 值"而非函数体匹配。
 // vtable 身份由 RTTI 链确认：旧 0xE42D38 → 新 0xE5D908（同 .?AVCTask_MainMenu_Map@@ + COL off 0x200）
 // 见 Tools/relocate_allow.json 豁免说明（2026-10-28）
-static volatile uintptr_t RVA_NIGHT_MAP_TASK_INITIALIZE = 0x2F6210;
-static volatile uintptr_t RVA_NIGHT_MAP_STAMP_VTABLE = 0xE47FF8;
+static volatile uintptr_t RVA_NIGHT_MAP_TASK_INITIALIZE = 0x2f5e50;
+static volatile uintptr_t RVA_NIGHT_MAP_STAMP_VTABLE = 0xe47f58;
 static volatile uintptr_t RVA_NIGHT_MAP_STAMP_COL = 0xED4FC0;
-static volatile uintptr_t RVA_NIGHT_MAP_STAMP_TYPE = 0x1094040;
-static volatile uintptr_t RVA_NIGHT_MAP_STAMP_DESTROY = 0x11ED30;
+static volatile uintptr_t RVA_NIGHT_MAP_STAMP_TYPE = 0x1094050;
+static volatile uintptr_t RVA_NIGHT_MAP_STAMP_DESTROY = 0x11e970;
 
-static volatile uintptr_t RVA_NIGHT_CREATURE_VTABLE = 0xE455B8;
+static volatile uintptr_t RVA_NIGHT_CREATURE_VTABLE = 0xe45508;
 static volatile uintptr_t RVA_NIGHT_CREATURE_COL = 0xED0028;
-static volatile uintptr_t RVA_NIGHT_CREATURE_TYPE = 0x10903E0;
-static volatile uintptr_t RVA_NIGHT_CREATURE_DESTROY = 0xEA830;
-static volatile uintptr_t RVA_NIGHT_CREATURE_CALLBACK_VTABLE = 0xE5C768;
-static volatile uintptr_t RVA_NIGHT_CREATURE_CALLBACK_COL = 0xEF4970;
-static volatile uintptr_t RVA_NIGHT_CREATURE_CALLBACK_COPY = 0x298860;
-static volatile uintptr_t RVA_NIGHT_CREATURE_CALLBACK_INVOKE = 0x298850;
-static volatile uintptr_t RVA_NIGHT_CREATURE_CALLBACK_DESTROY = 0xE1350;
-static volatile uintptr_t RVA_NIGHT_MAP_INFORMATION_VTABLE = 0xE532B8;
-static volatile uintptr_t RVA_NIGHT_MAP_INFORMATION_COL = 0xEE6BB8;
-static volatile uintptr_t RVA_NIGHT_MAP_INFORMATION_TYPE = 0x10A36B0;
-static volatile uintptr_t RVA_NIGHT_COM_MAP_VTABLE = 0xE4F178;
-static volatile uintptr_t RVA_NIGHT_COM_MAP_COL = 0xEE0AE0;
-static volatile uintptr_t RVA_NIGHT_COM_MAP_TYPE = 0x109F480;
-static volatile uintptr_t RVA_NIGHT_COM_MAP_SECONDARY_10 = 0xE4F130;
-static volatile uintptr_t RVA_NIGHT_COM_MAP_SECONDARY_20 = 0xE4F570;
-static volatile uintptr_t RVA_NIGHT_COM_MAP_SECONDARY_248 = 0xE4F388;
-static volatile uintptr_t RVA_NIGHT_CREATURE_CONSTRUCTOR = 0xEA6F0;
-static volatile uintptr_t RVA_NIGHT_CREATURE_DATA_BIND = 0xEAA8E;
-static volatile uintptr_t RVA_NIGHT_CREATURE_ID_ACCESS = 0xEB3DC;
-static volatile uintptr_t RVA_NIGHT_CREATURE_ID_FORMAT = 0xE450E0;
-static volatile uintptr_t RVA_NIGHT_SPATIAL_SEARCH = 0x198400;
-static volatile uintptr_t RVA_NIGHT_RAW_VECTOR_FREE = 0xBBA10;
-static volatile uintptr_t RVA_NIGHT_STATUS_UNIQUE_ID_GETTER = 0x11CC90;
-static volatile uintptr_t RVA_NIGHT_STATUS_POSITION_GETTER = 0x11CCA0;
-static volatile uintptr_t RVA_NIGHT_MAP_AREA_RESOLVER = 0x1719C0;
-static volatile uintptr_t RVA_NIGHT_MAP_AREA_RESOLVER_BOUNDS = 0x171AE3;
-static volatile uintptr_t RVA_NIGHT_LIVE_AREA_RESOLVER = 0x1DA530;
-static volatile uintptr_t RVA_NIGHT_MAP_AREA_PLAYER_CHAIN = 0x176701;
-static volatile uintptr_t RVA_NIGHT_MAP_AREA_PLAYER_LIVE_CALL = 0x176736;
-static volatile uintptr_t RVA_NIGHT_MAP_AREA_PLAYER_CALL = 0x17674B;
-static volatile uintptr_t RVA_NIGHT_MAP_AREA_STATUS_CHAIN = 0xE3CB4;
-static volatile uintptr_t RVA_NIGHT_MAP_AREA_STATUS_LIVE_CALL = 0xE3CDB;
-static volatile uintptr_t RVA_NIGHT_MAP_AREA_STATUS_CALL = 0xE3CF0;
-static volatile uintptr_t RVA_NIGHT_WORLD_TO_MAP = 0x228190;
-static volatile uintptr_t RVA_NIGHT_VECTOR_ADD = 0xEA540;
-static volatile uintptr_t RVA_NIGHT_WORLD_TO_MAP_CALL = 0x2F81DA;
-static volatile uintptr_t RVA_NIGHT_POSITION_GETTER_CALL = 0x2F81C4;
-static volatile uintptr_t RVA_NIGHT_VECTOR_ADD_CALL = 0x2F822C;
-static volatile uintptr_t RVA_NIGHT_MAP_STAMP_POSITION_COPY = 0x303BB6;
-static volatile uintptr_t RVA_NIGHT_MAP_STAMP_NATIVE_LIMIT = 0x303BA2;
-static volatile uintptr_t RVA_NIGHT_MAP_STAMP_ALLOCATION = 0x303BD0;
-static volatile uintptr_t RVA_NIGHT_MAP_STAMP_LAYOUT_WRITES = 0x303C0F;
-static volatile uintptr_t RVA_NIGHT_MAP_STAMP_ATLAS_TYPE = 0x303A24;
-static volatile uintptr_t RVA_NIGHT_MAP_STAMP_SELECTION = 0x305E82;
-static volatile uintptr_t RVA_NIGHT_STAMP_POSITION_READ = 0x303A96;
-static volatile uintptr_t RVA_NIGHT_STAMP_RENDER_ARGS = 0x303ADE;
-static volatile uintptr_t RVA_NIGHT_STAMP_RENDER_CALL = 0x303B04;
-static volatile uintptr_t RVA_NIGHT_STAMP_LOOP_ADVANCE = 0x303B09;
-static volatile uintptr_t RVA_NIGHT_STAMP_RENDERER = 0x75ADF0;
-static volatile uintptr_t RVA_NIGHT_RENDERER_R9_OVERWRITE = 0x75AE72;
-static volatile uintptr_t RVA_NIGHT_ENABLED_MEMBERSHIP_PROOF = 0x195A72;
-static volatile uintptr_t RVA_NIGHT_SPATIAL_OWNER_CHAIN = 0xE38C3;
-static volatile uintptr_t RVA_NIGHT_SPATIAL_OWNER_LOOKUP_CALL = 0xE38DF;
-static volatile uintptr_t RVA_NIGHT_SPATIAL_OWNER_LOOKUP = 0x192460;
-static volatile uintptr_t RVA_NIGHT_SPATIAL_ADMISSION_WINDOW = 0xEF866;
-static volatile uintptr_t RVA_NIGHT_SPATIAL_ADMISSION_CALL = 0xEF870;
-static volatile uintptr_t RVA_NIGHT_SPATIAL_ADMISSION = 0x192220;
-static volatile uintptr_t RVA_NIGHT_SPATIAL_INDEX_INSERT_WINDOW = 0x19227D;
-static volatile uintptr_t RVA_NIGHT_SPATIAL_INDEX_INSERT_CALL = 0x19228F;
-static volatile uintptr_t RVA_NIGHT_SPATIAL_INDEX_INSERT = 0x11DF40;
-static volatile uintptr_t RVA_NIGHT_MEMBERSHIP_ADMISSION_CALL = 0x195AC2;
-static volatile uintptr_t RVA_NIGHT_MAP_DIVISOR = 0xA47520;
-static volatile uintptr_t RVA_NIGHT_MAP_SCALE_ONE = 0xEB15AC;
-static volatile uintptr_t RVA_NIGHT_MAP_OFFSET_X = 0xEB1B1C;
-static volatile uintptr_t RVA_NIGHT_MAP_OFFSET_Y = 0xEB1DC4;
-static volatile uintptr_t RVA_NIGHT_PLAYER_STATUS_VTABLE = 0xE49448;
-static volatile uintptr_t RVA_NIGHT_PLAYER_STATUS_COL = 0xED7390;
-static volatile uintptr_t RVA_NIGHT_PLAYER_STATUS_TYPE = 0x1095EE0;
+static volatile uintptr_t RVA_NIGHT_CREATURE_TYPE = 0x10903f0;
+static volatile uintptr_t RVA_NIGHT_CREATURE_DESTROY = 0xea470;
+static volatile uintptr_t RVA_NIGHT_CREATURE_CALLBACK_VTABLE = 0xe5c6b0;
+static volatile uintptr_t RVA_NIGHT_CREATURE_CALLBACK_COL = 0xef4820;
+static volatile uintptr_t RVA_NIGHT_CREATURE_CALLBACK_COPY = 0x2984a0;
+static volatile uintptr_t RVA_NIGHT_CREATURE_CALLBACK_INVOKE = 0x298490;
+static volatile uintptr_t RVA_NIGHT_CREATURE_CALLBACK_DESTROY = 0xe0f90;
+static volatile uintptr_t RVA_NIGHT_MAP_INFORMATION_VTABLE = 0xe53200;
+static volatile uintptr_t RVA_NIGHT_MAP_INFORMATION_COL = 0xee69b0;
+static volatile uintptr_t RVA_NIGHT_MAP_INFORMATION_TYPE = 0x10a36e0;
+static volatile uintptr_t RVA_NIGHT_COM_MAP_VTABLE = 0xe4efb8;
+static volatile uintptr_t RVA_NIGHT_COM_MAP_COL = 0xee0038;
+static volatile uintptr_t RVA_NIGHT_COM_MAP_TYPE = 0x109e8d8;
+static volatile uintptr_t RVA_NIGHT_COM_MAP_SECONDARY_10 = 0xe4ed60;
+static volatile uintptr_t RVA_NIGHT_COM_MAP_SECONDARY_20 = 0xe4f1a0;
+static volatile uintptr_t RVA_NIGHT_COM_MAP_SECONDARY_248 = 0xe4eda8;
+static volatile uintptr_t RVA_NIGHT_CREATURE_CONSTRUCTOR = 0xea330;
+static volatile uintptr_t RVA_NIGHT_CREATURE_DATA_BIND = 0xea6ce;
+static volatile uintptr_t RVA_NIGHT_CREATURE_ID_ACCESS = 0xeb01c;
+static volatile uintptr_t RVA_NIGHT_CREATURE_ID_FORMAT = 0xe45030;
+static volatile uintptr_t RVA_NIGHT_SPATIAL_SEARCH = 0x198040;
+static volatile uintptr_t RVA_NIGHT_RAW_VECTOR_FREE = 0xbb650;
+static volatile uintptr_t RVA_NIGHT_STATUS_UNIQUE_ID_GETTER = 0x11c8d0;
+static volatile uintptr_t RVA_NIGHT_STATUS_POSITION_GETTER = 0x11c8e0;
+static volatile uintptr_t RVA_NIGHT_MAP_AREA_RESOLVER = 0x171850;
+static volatile uintptr_t RVA_NIGHT_MAP_AREA_RESOLVER_BOUNDS = 0x171973;
+static volatile uintptr_t RVA_NIGHT_LIVE_AREA_RESOLVER = 0x1da170;
+static volatile uintptr_t RVA_NIGHT_MAP_AREA_PLAYER_CHAIN = 0x176591;
+static volatile uintptr_t RVA_NIGHT_MAP_AREA_PLAYER_LIVE_CALL = 0x1765c6;
+static volatile uintptr_t RVA_NIGHT_MAP_AREA_PLAYER_CALL = 0x1765db;
+static volatile uintptr_t RVA_NIGHT_MAP_AREA_STATUS_CHAIN = 0xe38f4;
+static volatile uintptr_t RVA_NIGHT_MAP_AREA_STATUS_LIVE_CALL = 0xe391b;
+static volatile uintptr_t RVA_NIGHT_MAP_AREA_STATUS_CALL = 0xe3930;
+static volatile uintptr_t RVA_NIGHT_WORLD_TO_MAP = 0x227dd0;
+static volatile uintptr_t RVA_NIGHT_VECTOR_ADD = 0xea180;
+static volatile uintptr_t RVA_NIGHT_WORLD_TO_MAP_CALL = 0x2f7e1a;
+static volatile uintptr_t RVA_NIGHT_POSITION_GETTER_CALL = 0x2f7e04;
+static volatile uintptr_t RVA_NIGHT_VECTOR_ADD_CALL = 0x2f7e6c;
+static volatile uintptr_t RVA_NIGHT_MAP_STAMP_POSITION_COPY = 0x3037f6;
+static volatile uintptr_t RVA_NIGHT_MAP_STAMP_NATIVE_LIMIT = 0x3037e2;
+static volatile uintptr_t RVA_NIGHT_MAP_STAMP_ALLOCATION = 0x303810;
+static volatile uintptr_t RVA_NIGHT_MAP_STAMP_LAYOUT_WRITES = 0x30384f;
+static volatile uintptr_t RVA_NIGHT_MAP_STAMP_ATLAS_TYPE = 0x303664;
+static volatile uintptr_t RVA_NIGHT_MAP_STAMP_SELECTION = 0x305a92;
+static volatile uintptr_t RVA_NIGHT_STAMP_POSITION_READ = 0x3036d6;
+static volatile uintptr_t RVA_NIGHT_STAMP_RENDER_ARGS = 0x30371e;
+static volatile uintptr_t RVA_NIGHT_STAMP_RENDER_CALL = 0x303744;
+static volatile uintptr_t RVA_NIGHT_STAMP_LOOP_ADVANCE = 0x303749;
+static volatile uintptr_t RVA_NIGHT_STAMP_RENDERER = 0x75aa40;
+static volatile uintptr_t RVA_NIGHT_RENDERER_R9_OVERWRITE = 0x75aac2;
+static volatile uintptr_t RVA_NIGHT_ENABLED_MEMBERSHIP_PROOF = 0x1956b2;
+static volatile uintptr_t RVA_NIGHT_SPATIAL_OWNER_CHAIN = 0xe3503;
+static volatile uintptr_t RVA_NIGHT_SPATIAL_OWNER_LOOKUP_CALL = 0xe351f;
+static volatile uintptr_t RVA_NIGHT_SPATIAL_OWNER_LOOKUP = 0x1920a0;
+static volatile uintptr_t RVA_NIGHT_SPATIAL_ADMISSION_WINDOW = 0xef4a6;
+static volatile uintptr_t RVA_NIGHT_SPATIAL_ADMISSION_CALL = 0xef4b0;
+static volatile uintptr_t RVA_NIGHT_SPATIAL_ADMISSION = 0x191e60;
+static volatile uintptr_t RVA_NIGHT_SPATIAL_INDEX_INSERT_WINDOW = 0x191ebd;
+static volatile uintptr_t RVA_NIGHT_SPATIAL_INDEX_INSERT_CALL = 0x191ecf;
+static volatile uintptr_t RVA_NIGHT_SPATIAL_INDEX_INSERT = 0x11db80;
+static volatile uintptr_t RVA_NIGHT_MEMBERSHIP_ADMISSION_CALL = 0x195702;
+static volatile uintptr_t RVA_NIGHT_MAP_DIVISOR = 0xa47468;
+static volatile uintptr_t RVA_NIGHT_MAP_SCALE_ONE = 0xeb155c;
+static volatile uintptr_t RVA_NIGHT_MAP_OFFSET_X = 0xeb1acc;
+static volatile uintptr_t RVA_NIGHT_MAP_OFFSET_Y = 0xeb1d74;
+static volatile uintptr_t RVA_NIGHT_PLAYER_STATUS_VTABLE = 0xe49258;
+static volatile uintptr_t RVA_NIGHT_PLAYER_STATUS_COL = 0xed6d38;
+static volatile uintptr_t RVA_NIGHT_PLAYER_STATUS_TYPE = 0x1095a08;
 
 // --- 0x250910 (StatusSearchByBaseID) --------------------------------------
 // Searches the g_gimmickMgr hash map (RVA 0x10DCA20) for a live gimmick
@@ -135,13 +135,13 @@ static NightStatusSearchByBaseIDFunc g_nightStatusSearchByBaseID = nullptr;
 //   [0x00..0x0F] float4 world coords (x, y, z, w)
 //   [0x10..0x17] void* ref (may be null)
 //   [0x20]       bool found (1 = anchor exists, 0 = not found)
-static volatile uintptr_t RVA_NIGHT_EXACT_ANCHOR_SEARCH = 0x1D0A80;
+static volatile uintptr_t RVA_NIGHT_EXACT_ANCHOR_SEARCH = 0x1d06c0;
 static constexpr size_t NIGHT_EXACT_ANCHOR_HOOK_LENGTH = 14;
 
 // 0x183B10: hash-map lookup (spatialOwner, uint64_t areaId) -> entry*.
 // (0x183B10 was the old RVA; capstone disasm of 0x2657F0 proved the real
 //  call is to 0x183B90 at 0x265903.)
-static volatile uintptr_t RVA_NIGHT_MAP_HASH_LOOKUP = 0x192460;
+static volatile uintptr_t RVA_NIGHT_MAP_HASH_LOOKUP = 0x1920a0;
 
 // Flag system RVAs (collected-item filtering).
 // v1.0.59 (FN-010, v1.20 build 25311578): the gimmick/gadget template
@@ -174,7 +174,7 @@ static volatile uintptr_t RVA_NIGHT_GEAR_ACCESSOR = 0x0;  // v1.32 未能可靠�
 static volatile uintptr_t RVA_NIGHT_MAP_FIND = 0x0;  // v1.32 未能可靠定位：置 0 = 显式关闭该路径
 static constexpr uintptr_t NIGHT_GEAR_SENTINEL_OFFSET = 0x60;
 static constexpr size_t NIGHT_GEAR_ANCHOR_MAX = 256;
-static volatile uintptr_t RVA_NIGHT_SAVE_DATA_PTR = 0x11210A0;
+static volatile uintptr_t RVA_NIGHT_SAVE_DATA_PTR = 0x1121190;
 static volatile uintptr_t RVA_NIGHT_GAME_DB_PTR = 0x1129100;
 
 static constexpr uintptr_t NIGHT_ROOT_MAP_OWNER_OFFSET = 0x268;
@@ -494,7 +494,7 @@ static bool g_nightGearPlaced[NIGHT_COLLECTED_MAX] = {};
 //   [62..111] = gears,  baseID n = 499900000 + (n-1)
 static constexpr u64 NIGHT_BOOK_BASEID_FIRST = 490400000ULL;
 static constexpr u64 NIGHT_GEAR_BASEID_FIRST = 499900000ULL;
-static constexpr uintptr_t NIGHT_ALL_OBJECTS_CALLBACK_VTABLE = 0xE59110;
+static constexpr uintptr_t NIGHT_ALL_OBJECTS_CALLBACK_VTABLE = 0xe5c6b0;
 
 // v1.0.10: candidate callback vtables paired with the spatial-search
 // destroy helper (RVA 0x18C290).  The v1.0.7 F7 brute-force scan proved
@@ -508,16 +508,7 @@ static constexpr uintptr_t NIGHT_ALL_OBJECTS_CALLBACK_VTABLE = 0xE59110;
 // top of this file (next to NightLiveItem) so that both the diagnostic
 // scan (F7) and NightCollectLiveNightItems share the same table.
 static constexpr uint32_t NIGHT_DIAG_CALLBACKS[] = {
-    0xE0ECE0, 0xE1C168, 0xE1C1A0, 0xE1C1D8, 0xE1C210, 0xE1C248,
-    0xE1D1D0, 0xE1E278,
-    0xE22158, 0xE22350, 0xE22388, 0xE223C0, 0xE22238, 0xE22190,
-    0xE221C8, 0xE22200, 0xE22318, 0xE22430, 0xE22468, 0xE224A0,
-    0xE22270, 0xE222A8, 0xE222E0, 0xE223F8, 0xE22610, 0xE22648,
-    0xE22680, 0xE224F8, 0xE225D8, 0xE227D0, 0xE22808, 0xE22840,
-    0xE226B8, 0xE22530, 0xE22568, 0xE225A0, 0xE22798, 0xE226F0,
-    0xE22728, 0xE22760,
-0xE3D300, 0xE497B8, 0xE49F70, 0xE49FA8, 0xE5DF48, 0xE5DF80,
-    0xE69818
+    0xe5c6b0,
 };
 static constexpr size_t NIGHT_DIAG_CALLBACK_COUNT =
     sizeof(NIGHT_DIAG_CALLBACKS) / sizeof(NIGHT_DIAG_CALLBACKS[0]);
@@ -3094,7 +3085,7 @@ static bool InstallNightMapMarkers() {
         0xE8, 0x17, 0x3E, 0x00, 0x00,
     };
     static const unsigned char vectorReadExpected[37] = {
-        0x48, 0x8B, 0x05, 0xAD, 0xD6, 0xE1, 0x00, 0x48,
+        0x48, 0x8B, 0x05, 0x5D, 0xDB, 0xE1, 0x00, 0x48,
         0x8B, 0x88, 0x08, 0x02, 0x00, 0x00, 0x48, 0x8B,
         0xB1, 0xE8, 0x35, 0x00, 0x00, 0x48, 0x8B, 0x99,
         0xE0, 0x35, 0x00, 0x00, 0x48, 0x3B, 0xDE, 0x0F,
@@ -3112,7 +3103,7 @@ static bool InstallNightMapMarkers() {
         0x48, 0x89, 0x5C, 0x24, 0x10, 0x48, 0x89, 0x4C,
         0x24, 0x08, 0x57, 0x48, 0x83, 0xEC, 0x20, 0x48,
         0x8B, 0xD9, 0xE8, 0xA9, 0x25, 0x03, 0x00, 0x90,
-        0x48, 0x8D, 0x05, 0x69, 0x16, 0xD6, 0x00,
+        0x48, 0x8D, 0x05, 0xB1, 0x19, 0xD6, 0x00,
     };;
     static const unsigned char dataBindExpected[24] = {
         0x48, 0x8B, 0x06, 0x48, 0x89, 0x87, 0x90, 0x02,
@@ -3122,11 +3113,11 @@ static bool InstallNightMapMarkers() {
     static const unsigned char idAccessExpected[30] = {
         0x48, 0x8B, 0x86, 0x90, 0x02, 0x00, 0x00, 0x4C,
         0x8B, 0x00, 0x4D, 0x8B, 0x40, 0x10, 0x48, 0x8D,
-        0x15, 0xEF, 0x9C, 0xD5, 0x00, 0x48, 0x8D, 0x4D,
-        0xA0, 0xE8, 0xB6, 0x70, 0x5A, 0x00,
+        0x15, 0xFF, 0x9F, 0xD5, 0x00, 0x48, 0x8D, 0x4D,
+        0xA0, 0xE8, 0xC6, 0x70, 0x5A, 0x00,
     };;
     static const unsigned char worldToMapExpected[27] = {
-        0xF3, 0x0F, 0x10, 0x0D, 0x14, 0x94, 0xC8, 0x00,
+        0xF3, 0x0F, 0x10, 0x0D, 0x84, 0x97, 0xC8, 0x00,
         0x48, 0x8B, 0xC2, 0xF3, 0x41, 0x0F, 0x5E, 0x08,
         0x0F, 0xC6, 0xC9, 0x00, 0x0F, 0x59, 0x09, 0x0F,
         0x11, 0x0A, 0xC3,
@@ -3137,7 +3128,7 @@ static bool InstallNightMapMarkers() {
     };
     static const unsigned char positionTransformChainExpected[27] = {
         0xE8, 0xD7, 0x4A, 0xE2, 0xFF, 0x4C, 0x8D, 0x05,
-        0x50, 0xF3, 0x74, 0x00, 0x48, 0x8D, 0x95, 0x40,
+        0x58, 0xF6, 0x74, 0x00, 0x48, 0x8D, 0x95, 0x40,
         0x14, 0x00, 0x00, 0x48, 0x8B, 0xC8, 0xE8, 0xB1,
         0xFF, 0xF2, 0xFF,
     };;
@@ -3192,7 +3183,7 @@ static bool InstallNightMapMarkers() {
         0x74, 0x22, 0x80, 0x3A, 0x00, 0x74, 0x1D, 0x4C,
         0x8B, 0x81, 0x50, 0x01, 0x00, 0x00, 0x48, 0x8D,
         0x91, 0xF0, 0x00, 0x00, 0x00, 0x4D, 0x85, 0xC0,
-        0x74, 0x11, 0x49, 0x8B, 0xC8, 0xE8, 0xF5, 0x3D,
+        0x74, 0x11, 0x49, 0x8B, 0xC8, 0xE8, 0xA5, 0x3B,
         0x06, 0x00, 0xEB, 0x13, 0x48, 0x8D, 0x91, 0xF0,
         0x00, 0x00, 0x00, 0x48, 0x8B, 0x89, 0xE8, 0x00,
         0x00, 0x00, 0xE8, 0x70, 0xB2, 0xFF, 0xFF,
@@ -3205,16 +3196,16 @@ static bool InstallNightMapMarkers() {
         0x85, 0xC0, 0x74, 0x11, 0x48, 0x8B, 0xC8, 0xE8,
         0x50, 0x68, 0x0F, 0x00, 0xEB, 0x13, 0x48, 0x8D,
         0x91, 0xF0, 0x00, 0x00, 0x00, 0x48, 0x8B, 0x89,
-        0xE8, 0x00, 0x00, 0x00, 0xE8, 0xCB, 0xDC, 0x08,
+        0xE8, 0x00, 0x00, 0x00, 0xE8, 0x1B, 0xDF, 0x08,
         0x00, 0x48, 0x3B, 0xC7, 0x0F,
     };;
     static const unsigned char liveAreaHeaderExpected[67] = {
         0x4C, 0x8B, 0xDC, 0x48, 0x81, 0xEC, 0xA8, 0x00,
-        0x00, 0x00, 0x48, 0x8B, 0x05, 0xFF, 0x6A, 0xE6,
+        0x00, 0x00, 0x48, 0x8B, 0x05, 0xBF, 0x6E, 0xE6,
         0x00, 0x48, 0x33, 0xC4, 0x48, 0x89, 0x84, 0x24,
         0x90, 0x00, 0x00, 0x00, 0x49, 0xC7, 0x43, 0xC8,
         0x00, 0x00, 0x00, 0x00, 0x48, 0x8B, 0x49, 0x30,
-        0x48, 0x8D, 0x05, 0xC1, 0x8C, 0xC7, 0x00, 0x49,
+        0x48, 0x8D, 0x05, 0x01, 0x90, 0xC7, 0x00, 0x49,
         0x89, 0x43, 0x88, 0x49, 0x8D, 0x43, 0xC8, 0x49,
         0x89, 0x43, 0x90, 0x49, 0x8D, 0x43, 0x88, 0x49,
         0x89, 0x43, 0xC0,
@@ -3242,7 +3233,7 @@ static bool InstallNightMapMarkers() {
         0x00, 0x00, 0x00,
     };
     static const unsigned char stampLayoutWritesExpected[18] = {
-        0x48, 0x8D, 0x05, 0xE2, 0x43, 0xB4, 0x00, 0x48,
+        0x48, 0x8D, 0x05, 0x02, 0x47, 0xB4, 0x00, 0x48,
         0x89, 0x03, 0x44, 0x89, 0x73, 0x10, 0x0F, 0x11,
         0x73, 0x20,
     };;
@@ -3255,8 +3246,8 @@ static bool InstallNightMapMarkers() {
     static const unsigned char stampSelectionExpected[32] = {
         0x8B, 0x50, 0x10, 0xFF, 0xCA, 0x83, 0xB9, 0xB8,
         0x03, 0x00, 0x00, 0xFF, 0x74, 0x0D, 0x83, 0xB9,
-        0xB0, 0x03, 0x00, 0x00, 0x02, 0x0F, 0x84, 0x63,
-        0xE1, 0xFF, 0xFF, 0xE9, 0xBE, 0xDC, 0xFF, 0xFF,
+        0xB0, 0x03, 0x00, 0x00, 0x02, 0x0F, 0x84, 0x93,
+        0xE1, 0xFF, 0xFF, 0xE9, 0xEE, 0xDC, 0xFF, 0xFF,
     };
     static const unsigned char stampPositionReadExpected[5] = {
         0x41, 0x0F, 0x10, 0x61, 0x20,
@@ -3266,7 +3257,7 @@ static bool InstallNightMapMarkers() {
         0x24, 0x28, 0xC7, 0x44, 0x24, 0x20, 0xFF, 0xFF,
         0xFF, 0xFF, 0x0F, 0x57, 0xDB, 0x4C, 0x8D, 0x44,
         0x24, 0x40, 0x48, 0x8D, 0x54, 0x24, 0x30, 0x48,
-        0x8B, 0x8F, 0x48, 0x05, 0x00, 0x00, 0xE8, 0xE7,
+        0x8B, 0x8F, 0x48, 0x05, 0x00, 0x00, 0xE8, 0xF7,
         0x72, 0x45, 0x00, 0x48, 0x83, 0xC3, 0x08,
     };
     static const unsigned char stampLoopExpected[13] = {
@@ -3291,7 +3282,7 @@ static bool InstallNightMapMarkers() {
         0xC2, 0x75, 0x15,
     };
     static const unsigned char spatialOwnerChainExpected[33] = {
-        0x48, 0x8B, 0x05, 0xD6, 0xD7, 0x03, 0x01, 0x48,
+        0x48, 0x8B, 0x05, 0x86, 0xDC, 0x03, 0x01, 0x48,
         0x8B, 0x88, 0x68, 0x02, 0x00, 0x00, 0x48, 0x8B,
         0x89, 0xD8, 0x00, 0x00, 0x00, 0x48, 0x8B, 0xD7,
         0x48, 0x8B, 0x49, 0x30, 0xE8, 0x7C, 0xEB, 0x0A,
@@ -3371,7 +3362,7 @@ static bool InstallNightMapMarkers() {
         memcmp(reinterpret_cast<void*>(base + RVA_NIGHT_POSITION_GETTER_CALL),
                positionTransformChainExpected,
                sizeof(positionTransformChainExpected)) == 0 &&
-        memcmp(reinterpret_cast<void*>(base + 0x2F81E2),
+        memcmp(reinterpret_cast<void*>(base + 0x2F7E22),
                offsetLoadExpected, sizeof(offsetLoadExpected)) == 0 &&
         memcmp(reinterpret_cast<void*>(base + RVA_NIGHT_MAP_STAMP_POSITION_COPY),
                stampPositionCopyExpected,
@@ -3943,7 +3934,7 @@ static void NightDiagScanCallbacks() {
         if (vectorOk && resultCount) {
             // Special handling for cb=0xE1C168: scan ALL objects, build
             // baseID frequency table + collect sample itemNum & position
-            if (vtableRva == 0xE1C168) {
+            if (vtableRva == NIGHT_ALL_OBJECTS_CALLBACK_VTABLE) {
                 // Frequency table: up to 128 distinct baseIDs
                 struct BaseIdEntry {
                     u64 baseId;
@@ -4306,96 +4297,96 @@ static void NightDiagEnumerateHashTable() {
 
 // ---- HotConfig 注册函数（在 .inl 中实现以访问 static 变量）----
 void NightHotConfigRegisterAll() {
-    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_MAP_REDRAW, "RVA_NIGHT_MAP_REDRAW", HOT_RVA, 0x303980);
-    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_MAP_INITIALIZER_CALL, "RVA_NIGHT_MAP_INITIALIZER_CALL", HOT_RVA, 0x2FFB64);
-    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_MAP_VECTOR_READ, "RVA_NIGHT_MAP_VECTOR_READ", HOT_RVA, 0x3039EC);
-    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_MAP_VECTOR_RANGE_LOAD, "RVA_NIGHT_MAP_VECTOR_RANGE_LOAD", HOT_RVA, 0x3039FA);
-    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_MAP_TASK_VTABLE, "RVA_NIGHT_MAP_TASK_VTABLE", HOT_RVA, 0xE60CA0);
-    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_MAP_TASK_COL, "RVA_NIGHT_MAP_TASK_COL", HOT_RVA, 0xEFCC80);
-    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_MAP_TASK_TYPE, "RVA_NIGHT_MAP_TASK_TYPE", HOT_RVA, 0x10B8C08);
-    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_MAP_TASK_INITIALIZE, "RVA_NIGHT_MAP_TASK_INITIALIZE", HOT_RVA, 0x2F6210);
-    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_MAP_STAMP_VTABLE, "RVA_NIGHT_MAP_STAMP_VTABLE", HOT_RVA, 0xE47FF8);
+    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_MAP_REDRAW, "RVA_NIGHT_MAP_REDRAW", HOT_RVA, 0x3035c0);
+    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_MAP_INITIALIZER_CALL, "RVA_NIGHT_MAP_INITIALIZER_CALL", HOT_RVA, 0x2ff7a4);
+    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_MAP_VECTOR_READ, "RVA_NIGHT_MAP_VECTOR_READ", HOT_RVA, 0x30362c);
+    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_MAP_VECTOR_RANGE_LOAD, "RVA_NIGHT_MAP_VECTOR_RANGE_LOAD", HOT_RVA, 0x30363a);
+    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_MAP_TASK_VTABLE, "RVA_NIGHT_MAP_TASK_VTABLE", HOT_RVA, 0xe60cf8);
+    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_MAP_TASK_COL, "RVA_NIGHT_MAP_TASK_COL", HOT_RVA, 0xefcb48);
+    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_MAP_TASK_TYPE, "RVA_NIGHT_MAP_TASK_TYPE", HOT_RVA, 0x10b8fb8);
+    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_MAP_TASK_INITIALIZE, "RVA_NIGHT_MAP_TASK_INITIALIZE", HOT_RVA, 0x2f5e50);
+    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_MAP_STAMP_VTABLE, "RVA_NIGHT_MAP_STAMP_VTABLE", HOT_RVA, 0xe47f58);
     HotConfig_Register("monstermark", (void*)&RVA_NIGHT_MAP_STAMP_COL, "RVA_NIGHT_MAP_STAMP_COL", HOT_RVA, 0xED4FC0);
-    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_MAP_STAMP_TYPE, "RVA_NIGHT_MAP_STAMP_TYPE", HOT_RVA, 0x1094040);
-    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_MAP_STAMP_DESTROY, "RVA_NIGHT_MAP_STAMP_DESTROY", HOT_RVA, 0x11ED30);
-    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_CREATURE_VTABLE, "RVA_NIGHT_CREATURE_VTABLE", HOT_RVA, 0xE455B8);
+    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_MAP_STAMP_TYPE, "RVA_NIGHT_MAP_STAMP_TYPE", HOT_RVA, 0x1094050);
+    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_MAP_STAMP_DESTROY, "RVA_NIGHT_MAP_STAMP_DESTROY", HOT_RVA, 0x11e970);
+    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_CREATURE_VTABLE, "RVA_NIGHT_CREATURE_VTABLE", HOT_RVA, 0xe45508);
     HotConfig_Register("monstermark", (void*)&RVA_NIGHT_CREATURE_COL, "RVA_NIGHT_CREATURE_COL", HOT_RVA, 0xED0028);
-    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_CREATURE_TYPE, "RVA_NIGHT_CREATURE_TYPE", HOT_RVA, 0x10903E0);
-    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_CREATURE_DESTROY, "RVA_NIGHT_CREATURE_DESTROY", HOT_RVA, 0xEA830);
-    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_CREATURE_CALLBACK_VTABLE, "RVA_NIGHT_CREATURE_CALLBACK_VTABLE", HOT_RVA, 0xE5C768);
-    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_CREATURE_CALLBACK_COL, "RVA_NIGHT_CREATURE_CALLBACK_COL", HOT_RVA, 0xEF4970);
-    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_CREATURE_CALLBACK_COPY, "RVA_NIGHT_CREATURE_CALLBACK_COPY", HOT_RVA, 0x298860);
-    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_CREATURE_CALLBACK_INVOKE, "RVA_NIGHT_CREATURE_CALLBACK_INVOKE", HOT_RVA, 0x298850);
-    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_CREATURE_CALLBACK_DESTROY, "RVA_NIGHT_CREATURE_CALLBACK_DESTROY", HOT_RVA, 0xE1350);
-    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_MAP_INFORMATION_VTABLE, "RVA_NIGHT_MAP_INFORMATION_VTABLE", HOT_RVA, 0xE532B8);
-    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_MAP_INFORMATION_COL, "RVA_NIGHT_MAP_INFORMATION_COL", HOT_RVA, 0xEE6BB8);
-    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_MAP_INFORMATION_TYPE, "RVA_NIGHT_MAP_INFORMATION_TYPE", HOT_RVA, 0x10A36B0);
-    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_COM_MAP_VTABLE, "RVA_NIGHT_COM_MAP_VTABLE", HOT_RVA, 0xE4F178);
-    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_COM_MAP_COL, "RVA_NIGHT_COM_MAP_COL", HOT_RVA, 0xEE0AE0);
-    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_COM_MAP_TYPE, "RVA_NIGHT_COM_MAP_TYPE", HOT_RVA, 0x109F480);
-    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_COM_MAP_SECONDARY_10, "RVA_NIGHT_COM_MAP_SECONDARY_10", HOT_RVA, 0xE4F130);
-    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_COM_MAP_SECONDARY_20, "RVA_NIGHT_COM_MAP_SECONDARY_20", HOT_RVA, 0xE4F570);
-    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_COM_MAP_SECONDARY_248, "RVA_NIGHT_COM_MAP_SECONDARY_248", HOT_RVA, 0xE4F388);
-    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_CREATURE_CONSTRUCTOR, "RVA_NIGHT_CREATURE_CONSTRUCTOR", HOT_RVA, 0xEA6F0);
-    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_CREATURE_DATA_BIND, "RVA_NIGHT_CREATURE_DATA_BIND", HOT_RVA, 0xEAA8E);
-    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_CREATURE_ID_ACCESS, "RVA_NIGHT_CREATURE_ID_ACCESS", HOT_RVA, 0xEB3DC);
-    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_CREATURE_ID_FORMAT, "RVA_NIGHT_CREATURE_ID_FORMAT", HOT_RVA, 0xE450E0);
-    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_SPATIAL_SEARCH, "RVA_NIGHT_SPATIAL_SEARCH", HOT_RVA, 0x198400);
-    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_RAW_VECTOR_FREE, "RVA_NIGHT_RAW_VECTOR_FREE", HOT_RVA, 0xBBA10);
-    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_STATUS_UNIQUE_ID_GETTER, "RVA_NIGHT_STATUS_UNIQUE_ID_GETTER", HOT_RVA, 0x11CC90);
-    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_STATUS_POSITION_GETTER, "RVA_NIGHT_STATUS_POSITION_GETTER", HOT_RVA, 0x11CCA0);
-    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_MAP_AREA_RESOLVER, "RVA_NIGHT_MAP_AREA_RESOLVER", HOT_RVA, 0x1719C0);
-    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_MAP_AREA_RESOLVER_BOUNDS, "RVA_NIGHT_MAP_AREA_RESOLVER_BOUNDS", HOT_RVA, 0x171AE3);
-    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_LIVE_AREA_RESOLVER, "RVA_NIGHT_LIVE_AREA_RESOLVER", HOT_RVA, 0x1DA530);
-    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_MAP_AREA_PLAYER_CHAIN, "RVA_NIGHT_MAP_AREA_PLAYER_CHAIN", HOT_RVA, 0x176701);
-    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_MAP_AREA_PLAYER_LIVE_CALL, "RVA_NIGHT_MAP_AREA_PLAYER_LIVE_CALL", HOT_RVA, 0x176736);
-    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_MAP_AREA_PLAYER_CALL, "RVA_NIGHT_MAP_AREA_PLAYER_CALL", HOT_RVA, 0x17674B);
-    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_MAP_AREA_STATUS_CHAIN, "RVA_NIGHT_MAP_AREA_STATUS_CHAIN", HOT_RVA, 0xE3CB4);
-    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_MAP_AREA_STATUS_LIVE_CALL, "RVA_NIGHT_MAP_AREA_STATUS_LIVE_CALL", HOT_RVA, 0xE3CDB);
-    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_MAP_AREA_STATUS_CALL, "RVA_NIGHT_MAP_AREA_STATUS_CALL", HOT_RVA, 0xE3CF0);
-    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_WORLD_TO_MAP, "RVA_NIGHT_WORLD_TO_MAP", HOT_RVA, 0x228190);
-    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_VECTOR_ADD, "RVA_NIGHT_VECTOR_ADD", HOT_RVA, 0xEA540);
-    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_WORLD_TO_MAP_CALL, "RVA_NIGHT_WORLD_TO_MAP_CALL", HOT_RVA, 0x2F81DA);
-    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_POSITION_GETTER_CALL, "RVA_NIGHT_POSITION_GETTER_CALL", HOT_RVA, 0x2F81C4);
-    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_VECTOR_ADD_CALL, "RVA_NIGHT_VECTOR_ADD_CALL", HOT_RVA, 0x2F822C);
-    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_MAP_STAMP_POSITION_COPY, "RVA_NIGHT_MAP_STAMP_POSITION_COPY", HOT_RVA, 0x303BB6);
-    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_MAP_STAMP_NATIVE_LIMIT, "RVA_NIGHT_MAP_STAMP_NATIVE_LIMIT", HOT_RVA, 0x303BA2);
-    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_MAP_STAMP_ALLOCATION, "RVA_NIGHT_MAP_STAMP_ALLOCATION", HOT_RVA, 0x303BD0);
-    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_MAP_STAMP_LAYOUT_WRITES, "RVA_NIGHT_MAP_STAMP_LAYOUT_WRITES", HOT_RVA, 0x303C0F);
-    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_MAP_STAMP_ATLAS_TYPE, "RVA_NIGHT_MAP_STAMP_ATLAS_TYPE", HOT_RVA, 0x303A24);
-    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_MAP_STAMP_SELECTION, "RVA_NIGHT_MAP_STAMP_SELECTION", HOT_RVA, 0x305E82);
-    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_STAMP_POSITION_READ, "RVA_NIGHT_STAMP_POSITION_READ", HOT_RVA, 0x303A96);
-    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_STAMP_RENDER_ARGS, "RVA_NIGHT_STAMP_RENDER_ARGS", HOT_RVA, 0x303ADE);
-    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_STAMP_RENDER_CALL, "RVA_NIGHT_STAMP_RENDER_CALL", HOT_RVA, 0x303B04);
-    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_STAMP_LOOP_ADVANCE, "RVA_NIGHT_STAMP_LOOP_ADVANCE", HOT_RVA, 0x303B09);
-    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_STAMP_RENDERER, "RVA_NIGHT_STAMP_RENDERER", HOT_RVA, 0x75ADF0);
-    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_RENDERER_R9_OVERWRITE, "RVA_NIGHT_RENDERER_R9_OVERWRITE", HOT_RVA, 0x75AE72);
-    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_ENABLED_MEMBERSHIP_PROOF, "RVA_NIGHT_ENABLED_MEMBERSHIP_PROOF", HOT_RVA, 0x195A72);
-    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_SPATIAL_OWNER_CHAIN, "RVA_NIGHT_SPATIAL_OWNER_CHAIN", HOT_RVA, 0xE38C3);
-    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_SPATIAL_OWNER_LOOKUP_CALL, "RVA_NIGHT_SPATIAL_OWNER_LOOKUP_CALL", HOT_RVA, 0xE38DF);
-    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_SPATIAL_OWNER_LOOKUP, "RVA_NIGHT_SPATIAL_OWNER_LOOKUP", HOT_RVA, 0x192460);
-    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_SPATIAL_ADMISSION_WINDOW, "RVA_NIGHT_SPATIAL_ADMISSION_WINDOW", HOT_RVA, 0xEF866);
-    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_SPATIAL_ADMISSION_CALL, "RVA_NIGHT_SPATIAL_ADMISSION_CALL", HOT_RVA, 0xEF870);
-    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_SPATIAL_ADMISSION, "RVA_NIGHT_SPATIAL_ADMISSION", HOT_RVA, 0x192220);
-    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_SPATIAL_INDEX_INSERT_WINDOW, "RVA_NIGHT_SPATIAL_INDEX_INSERT_WINDOW", HOT_RVA, 0x19227D);
-    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_SPATIAL_INDEX_INSERT_CALL, "RVA_NIGHT_SPATIAL_INDEX_INSERT_CALL", HOT_RVA, 0x19228F);
-    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_SPATIAL_INDEX_INSERT, "RVA_NIGHT_SPATIAL_INDEX_INSERT", HOT_RVA, 0x11DF40);
-    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_MEMBERSHIP_ADMISSION_CALL, "RVA_NIGHT_MEMBERSHIP_ADMISSION_CALL", HOT_RVA, 0x195AC2);
-    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_MAP_DIVISOR, "RVA_NIGHT_MAP_DIVISOR", HOT_RVA, 0xA47520);
-    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_MAP_SCALE_ONE, "RVA_NIGHT_MAP_SCALE_ONE", HOT_RVA, 0xEB15AC);
-    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_MAP_OFFSET_X, "RVA_NIGHT_MAP_OFFSET_X", HOT_RVA, 0xEB1B1C);
-    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_MAP_OFFSET_Y, "RVA_NIGHT_MAP_OFFSET_Y", HOT_RVA, 0xEB1DC4);
-    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_PLAYER_STATUS_VTABLE, "RVA_NIGHT_PLAYER_STATUS_VTABLE", HOT_RVA, 0xE49448);
-    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_PLAYER_STATUS_COL, "RVA_NIGHT_PLAYER_STATUS_COL", HOT_RVA, 0xED7390);
-    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_PLAYER_STATUS_TYPE, "RVA_NIGHT_PLAYER_STATUS_TYPE", HOT_RVA, 0x1095EE0);
+    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_CREATURE_TYPE, "RVA_NIGHT_CREATURE_TYPE", HOT_RVA, 0x10903f0);
+    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_CREATURE_DESTROY, "RVA_NIGHT_CREATURE_DESTROY", HOT_RVA, 0xea470);
+    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_CREATURE_CALLBACK_VTABLE, "RVA_NIGHT_CREATURE_CALLBACK_VTABLE", HOT_RVA, 0xe5c6b0);
+    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_CREATURE_CALLBACK_COL, "RVA_NIGHT_CREATURE_CALLBACK_COL", HOT_RVA, 0xef4820);
+    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_CREATURE_CALLBACK_COPY, "RVA_NIGHT_CREATURE_CALLBACK_COPY", HOT_RVA, 0x2984a0);
+    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_CREATURE_CALLBACK_INVOKE, "RVA_NIGHT_CREATURE_CALLBACK_INVOKE", HOT_RVA, 0x298490);
+    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_CREATURE_CALLBACK_DESTROY, "RVA_NIGHT_CREATURE_CALLBACK_DESTROY", HOT_RVA, 0xe0f90);
+    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_MAP_INFORMATION_VTABLE, "RVA_NIGHT_MAP_INFORMATION_VTABLE", HOT_RVA, 0xe53200);
+    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_MAP_INFORMATION_COL, "RVA_NIGHT_MAP_INFORMATION_COL", HOT_RVA, 0xee69b0);
+    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_MAP_INFORMATION_TYPE, "RVA_NIGHT_MAP_INFORMATION_TYPE", HOT_RVA, 0x10a36e0);
+    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_COM_MAP_VTABLE, "RVA_NIGHT_COM_MAP_VTABLE", HOT_RVA, 0xe4efb8);
+    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_COM_MAP_COL, "RVA_NIGHT_COM_MAP_COL", HOT_RVA, 0xee0038);
+    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_COM_MAP_TYPE, "RVA_NIGHT_COM_MAP_TYPE", HOT_RVA, 0x109e8d8);
+    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_COM_MAP_SECONDARY_10, "RVA_NIGHT_COM_MAP_SECONDARY_10", HOT_RVA, 0xe4ed60);
+    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_COM_MAP_SECONDARY_20, "RVA_NIGHT_COM_MAP_SECONDARY_20", HOT_RVA, 0xe4f1a0);
+    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_COM_MAP_SECONDARY_248, "RVA_NIGHT_COM_MAP_SECONDARY_248", HOT_RVA, 0xe4eda8);
+    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_CREATURE_CONSTRUCTOR, "RVA_NIGHT_CREATURE_CONSTRUCTOR", HOT_RVA, 0xea330);
+    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_CREATURE_DATA_BIND, "RVA_NIGHT_CREATURE_DATA_BIND", HOT_RVA, 0xea6ce);
+    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_CREATURE_ID_ACCESS, "RVA_NIGHT_CREATURE_ID_ACCESS", HOT_RVA, 0xeb01c);
+    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_CREATURE_ID_FORMAT, "RVA_NIGHT_CREATURE_ID_FORMAT", HOT_RVA, 0xe45030);
+    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_SPATIAL_SEARCH, "RVA_NIGHT_SPATIAL_SEARCH", HOT_RVA, 0x198040);
+    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_RAW_VECTOR_FREE, "RVA_NIGHT_RAW_VECTOR_FREE", HOT_RVA, 0xbb650);
+    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_STATUS_UNIQUE_ID_GETTER, "RVA_NIGHT_STATUS_UNIQUE_ID_GETTER", HOT_RVA, 0x11c8d0);
+    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_STATUS_POSITION_GETTER, "RVA_NIGHT_STATUS_POSITION_GETTER", HOT_RVA, 0x11c8e0);
+    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_MAP_AREA_RESOLVER, "RVA_NIGHT_MAP_AREA_RESOLVER", HOT_RVA, 0x171850);
+    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_MAP_AREA_RESOLVER_BOUNDS, "RVA_NIGHT_MAP_AREA_RESOLVER_BOUNDS", HOT_RVA, 0x171973);
+    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_LIVE_AREA_RESOLVER, "RVA_NIGHT_LIVE_AREA_RESOLVER", HOT_RVA, 0x1da170);
+    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_MAP_AREA_PLAYER_CHAIN, "RVA_NIGHT_MAP_AREA_PLAYER_CHAIN", HOT_RVA, 0x176591);
+    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_MAP_AREA_PLAYER_LIVE_CALL, "RVA_NIGHT_MAP_AREA_PLAYER_LIVE_CALL", HOT_RVA, 0x1765c6);
+    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_MAP_AREA_PLAYER_CALL, "RVA_NIGHT_MAP_AREA_PLAYER_CALL", HOT_RVA, 0x1765db);
+    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_MAP_AREA_STATUS_CHAIN, "RVA_NIGHT_MAP_AREA_STATUS_CHAIN", HOT_RVA, 0xe38f4);
+    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_MAP_AREA_STATUS_LIVE_CALL, "RVA_NIGHT_MAP_AREA_STATUS_LIVE_CALL", HOT_RVA, 0xe391b);
+    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_MAP_AREA_STATUS_CALL, "RVA_NIGHT_MAP_AREA_STATUS_CALL", HOT_RVA, 0xe3930);
+    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_WORLD_TO_MAP, "RVA_NIGHT_WORLD_TO_MAP", HOT_RVA, 0x227dd0);
+    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_VECTOR_ADD, "RVA_NIGHT_VECTOR_ADD", HOT_RVA, 0xea180);
+    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_WORLD_TO_MAP_CALL, "RVA_NIGHT_WORLD_TO_MAP_CALL", HOT_RVA, 0x2f7e1a);
+    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_POSITION_GETTER_CALL, "RVA_NIGHT_POSITION_GETTER_CALL", HOT_RVA, 0x2f7e04);
+    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_VECTOR_ADD_CALL, "RVA_NIGHT_VECTOR_ADD_CALL", HOT_RVA, 0x2f7e6c);
+    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_MAP_STAMP_POSITION_COPY, "RVA_NIGHT_MAP_STAMP_POSITION_COPY", HOT_RVA, 0x3037f6);
+    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_MAP_STAMP_NATIVE_LIMIT, "RVA_NIGHT_MAP_STAMP_NATIVE_LIMIT", HOT_RVA, 0x3037e2);
+    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_MAP_STAMP_ALLOCATION, "RVA_NIGHT_MAP_STAMP_ALLOCATION", HOT_RVA, 0x303810);
+    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_MAP_STAMP_LAYOUT_WRITES, "RVA_NIGHT_MAP_STAMP_LAYOUT_WRITES", HOT_RVA, 0x30384f);
+    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_MAP_STAMP_ATLAS_TYPE, "RVA_NIGHT_MAP_STAMP_ATLAS_TYPE", HOT_RVA, 0x303664);
+    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_MAP_STAMP_SELECTION, "RVA_NIGHT_MAP_STAMP_SELECTION", HOT_RVA, 0x305a92);
+    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_STAMP_POSITION_READ, "RVA_NIGHT_STAMP_POSITION_READ", HOT_RVA, 0x3036d6);
+    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_STAMP_RENDER_ARGS, "RVA_NIGHT_STAMP_RENDER_ARGS", HOT_RVA, 0x30371e);
+    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_STAMP_RENDER_CALL, "RVA_NIGHT_STAMP_RENDER_CALL", HOT_RVA, 0x303744);
+    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_STAMP_LOOP_ADVANCE, "RVA_NIGHT_STAMP_LOOP_ADVANCE", HOT_RVA, 0x303749);
+    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_STAMP_RENDERER, "RVA_NIGHT_STAMP_RENDERER", HOT_RVA, 0x75aa40);
+    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_RENDERER_R9_OVERWRITE, "RVA_NIGHT_RENDERER_R9_OVERWRITE", HOT_RVA, 0x75aac2);
+    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_ENABLED_MEMBERSHIP_PROOF, "RVA_NIGHT_ENABLED_MEMBERSHIP_PROOF", HOT_RVA, 0x1956b2);
+    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_SPATIAL_OWNER_CHAIN, "RVA_NIGHT_SPATIAL_OWNER_CHAIN", HOT_RVA, 0xe3503);
+    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_SPATIAL_OWNER_LOOKUP_CALL, "RVA_NIGHT_SPATIAL_OWNER_LOOKUP_CALL", HOT_RVA, 0xe351f);
+    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_SPATIAL_OWNER_LOOKUP, "RVA_NIGHT_SPATIAL_OWNER_LOOKUP", HOT_RVA, 0x1920a0);
+    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_SPATIAL_ADMISSION_WINDOW, "RVA_NIGHT_SPATIAL_ADMISSION_WINDOW", HOT_RVA, 0xef4a6);
+    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_SPATIAL_ADMISSION_CALL, "RVA_NIGHT_SPATIAL_ADMISSION_CALL", HOT_RVA, 0xef4b0);
+    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_SPATIAL_ADMISSION, "RVA_NIGHT_SPATIAL_ADMISSION", HOT_RVA, 0x191e60);
+    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_SPATIAL_INDEX_INSERT_WINDOW, "RVA_NIGHT_SPATIAL_INDEX_INSERT_WINDOW", HOT_RVA, 0x191ebd);
+    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_SPATIAL_INDEX_INSERT_CALL, "RVA_NIGHT_SPATIAL_INDEX_INSERT_CALL", HOT_RVA, 0x191ecf);
+    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_SPATIAL_INDEX_INSERT, "RVA_NIGHT_SPATIAL_INDEX_INSERT", HOT_RVA, 0x11db80);
+    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_MEMBERSHIP_ADMISSION_CALL, "RVA_NIGHT_MEMBERSHIP_ADMISSION_CALL", HOT_RVA, 0x195702);
+    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_MAP_DIVISOR, "RVA_NIGHT_MAP_DIVISOR", HOT_RVA, 0xa47468);
+    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_MAP_SCALE_ONE, "RVA_NIGHT_MAP_SCALE_ONE", HOT_RVA, 0xeb155c);
+    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_MAP_OFFSET_X, "RVA_NIGHT_MAP_OFFSET_X", HOT_RVA, 0xeb1acc);
+    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_MAP_OFFSET_Y, "RVA_NIGHT_MAP_OFFSET_Y", HOT_RVA, 0xeb1d74);
+    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_PLAYER_STATUS_VTABLE, "RVA_NIGHT_PLAYER_STATUS_VTABLE", HOT_RVA, 0xe49258);
+    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_PLAYER_STATUS_COL, "RVA_NIGHT_PLAYER_STATUS_COL", HOT_RVA, 0xed6d38);
+    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_PLAYER_STATUS_TYPE, "RVA_NIGHT_PLAYER_STATUS_TYPE", HOT_RVA, 0x1095a08);
     HotConfig_Register("monstermark", (void*)&RVA_NIGHT_GIMMICK_MGR, "RVA_NIGHT_GIMMICK_MGR", HOT_RVA, 0x1129100);
     HotConfig_Register("monstermark", (void*)&RVA_NIGHT_STATUS_SEARCH_BY_BASE_ID, "RVA_NIGHT_STATUS_SEARCH_BY_BASE_ID", HOT_RVA, 0x261a00);
-    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_EXACT_ANCHOR_SEARCH, "RVA_NIGHT_EXACT_ANCHOR_SEARCH", HOT_RVA, 0x1D0A80);
-    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_MAP_HASH_LOOKUP, "RVA_NIGHT_MAP_HASH_LOOKUP", HOT_RVA, 0x192460);
+    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_EXACT_ANCHOR_SEARCH, "RVA_NIGHT_EXACT_ANCHOR_SEARCH", HOT_RVA, 0x1d06c0);
+    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_MAP_HASH_LOOKUP, "RVA_NIGHT_MAP_HASH_LOOKUP", HOT_RVA, 0x1920a0);
     HotConfig_Register("monstermark", (void*)&RVA_NIGHT_SAVE_DATA_ACCESSOR, "RVA_NIGHT_SAVE_DATA_ACCESSOR", HOT_RVA, 0x0);
     HotConfig_Register("monstermark", (void*)&RVA_NIGHT_GEAR_ACCESSOR, "RVA_NIGHT_GEAR_ACCESSOR", HOT_RVA, 0x0);  // v1.0.61 齿轮模板容器 / v1.30 -> 0x2B060
     HotConfig_Register("monstermark", (void*)&RVA_NIGHT_MAP_FIND, "RVA_NIGHT_MAP_FIND", HOT_RVA, 0x0);  // v1.0.63: 容器+0x58 哈希查询（齿轮 flag）
-    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_SAVE_DATA_PTR, "RVA_NIGHT_SAVE_DATA_PTR", HOT_RVA, 0x11210A0);
+    HotConfig_Register("monstermark", (void*)&RVA_NIGHT_SAVE_DATA_PTR, "RVA_NIGHT_SAVE_DATA_PTR", HOT_RVA, 0x1121190);
     HotConfig_Register("monstermark", (void*)&RVA_NIGHT_GAME_DB_PTR, "RVA_NIGHT_GAME_DB_PTR", HOT_RVA, 0x1129100);
 }
 

@@ -26,7 +26,7 @@
 // 本文件提供 .inl 所需的全部外部依赖桩函数。
 // .inl 在文件末尾通过 #include 引入。
 
-#define MONSTERMARK_VERSION L"v1.1.0"   // v1.1.0：书/机件标记改由活体枚举驱动（FN-023），锚点查询退役
+#define MONSTERMARK_VERSION L"v1.1.5"   // v1.1.0：书/机件标记改由活体枚举驱动（FN-023），锚点查询退役
 
 #include <windows.h>
 #include "obs.h"              // v1.6.x: 统一观测层（AI 可读寄存器 + toast）
@@ -68,7 +68,7 @@ static bool g_supportedExe = false;
 // ============================================================
 // RVA_GAME_ROOT — .inl 通过 RVA_GAME_ROOT 引用（与 ChestSort 一致）
 // ============================================================
-static constexpr uintptr_t RVA_GAME_ROOT = 0x11210A0;  // build 25311578 (v1.20)
+static constexpr uintptr_t RVA_GAME_ROOT = 0x1121190;  // build 25311578 (v1.20)
 
 // ============================================================
 // IsReadable — 内存可读检查（与 dinput8.cpp 一致）
@@ -232,7 +232,7 @@ static bool VerifyExeBuild() {
 
     LARGE_INTEGER fileSize;
     if (!GetFileSizeEx(hFile, &fileSize) || fileSize.QuadPart != 18455560) {
-        Log("[MonsterMark] VerifyExeBuild: exe size %lld != 18455560 (expect v1.32); "
+        Log("[MonsterMark] VerifyExeBuild: exe size %lld != 18455560 (expect v1.33); "
             "feature disabled\n", static_cast<long long>(fileSize.QuadPart));
         CloseHandle(hFile);
         return false;
@@ -263,17 +263,17 @@ static bool VerifyExeBuild() {
     BCryptDestroyHash(hHash);
     BCryptCloseAlgorithmProvider(hAlg, 0);
 
-    // build 26775982 (v1.32) SHA-256，Python hashlib 实算
+    // build 27130486 (v1.33) SHA-256，Python hashlib 实算
     static const unsigned char expected[32] = {
-        0xA9, 0x07, 0x6F, 0x80, 0xC1, 0x96, 0x31, 0x02,
-        0xD7, 0xDA, 0x1A, 0x26, 0x30, 0xE0, 0x05, 0xAD,
-        0x34, 0x6F, 0x09, 0xFE, 0x8F, 0x7C, 0x6B, 0x0D,
-        0xE2, 0xA4, 0x7B, 0x94, 0x48, 0x90, 0x24, 0xEF
+        0x38, 0x96, 0x33, 0x94, 0x34, 0x82, 0x8D, 0x0C,
+        0x87, 0xF0, 0x35, 0xF7, 0x88, 0x56, 0xE9, 0xA1,
+        0xBC, 0x40, 0x20, 0x6B, 0x92, 0x7E, 0x67, 0xC2,
+        0x2C, 0x09, 0x77, 0x32, 0xFB, 0x42, 0x97, 0xA2
     };
 
     bool match = memcmp(hash, expected, sizeof(hash)) == 0;
     if (match) {
-        Log("[MonsterMark] village.exe verified: build 26775982 (v1.32)\n");
+        Log("[MonsterMark] village.exe verified: build 27130486 (v1.33)\n");
     } else {
         Log("[MonsterMark] village.exe SHA-256 mismatch; feature disabled\n");
     }
@@ -301,7 +301,7 @@ extern "C" __declspec(dllexport) void mod_init(void) {
     qol::obs::Init(nullptr);  // v1.6.x: 统一观测层接入
     qol::obs::SetInt("monstermark", "ready", 1);
     qol::obs::EventF(1, 2500, L"[MonsterMark] 已加载：观测层接入");
-    Log("[MonsterMark] mod_init — build 26775982 v1.32 %S\n", MONSTERMARK_VERSION);
+    Log("[MonsterMark] mod_init — build 27130486 v1.33 %S\n", MONSTERMARK_VERSION);
     QolRegisterHotKey("monstermark", "none");  // 无热键（自动生效）
 
     NightHotConfigRegisterAll();  // 在 .inl 中实现（可访问 static 变量）

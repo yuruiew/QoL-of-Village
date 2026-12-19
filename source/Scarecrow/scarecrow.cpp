@@ -49,13 +49,13 @@ using u32 = std::uint32_t;
 // ============================================================
 
 // ---- hook 目标 RVA ----
-static volatile uintptr_t RVA_IS_PLACEMENT_GIMMICK = 0x1e27d0;
-static volatile uintptr_t RVA_PLACEMENT_LAND_PREDICATE = 0x1eb970;
-static volatile uintptr_t RVA_PLACEMENT_OBJECT_PREDICATE = 0x1e4810;
-static volatile uintptr_t RVA_GEOMETRY_INTERSECTION_WRAPPER = 0x6ea400;
+static volatile uintptr_t RVA_IS_PLACEMENT_GIMMICK = 0x1e2410;
+static volatile uintptr_t RVA_PLACEMENT_LAND_PREDICATE = 0x1eb5b0;
+static volatile uintptr_t RVA_PLACEMENT_OBJECT_PREDICATE = 0x1e4450;
+static volatile uintptr_t RVA_GEOMETRY_INTERSECTION_WRAPPER = 0x6ea050;
 static volatile uintptr_t RVA_GEOMETRY_CALLBACK_VTABLE_SLOT = 0x0;  // v1.32 起不再使用（几何回调改为函数体 hook）
-static volatile uintptr_t RVA_CURRENT_WORLD_KEY = 0xe9a90;
-static volatile uintptr_t RVA_RESOLVE_GEOMETRY_STATUS = 0x6ddc70;
+static volatile uintptr_t RVA_CURRENT_WORLD_KEY = 0xe96d0;
+static volatile uintptr_t RVA_RESOLVE_GEOMETRY_STATUS = 0x6dd8c0;
 
 // ---- 结构体偏移 ----
 static volatile uintptr_t GIMMICK_DATA_HOLDER_OFFSET = 0x240;
@@ -74,12 +74,14 @@ static const unsigned char kExpectedObjectPredicate[15] = {
 static const unsigned char kExpectedGeometryWrapper[20] = {
         0x48, 0x89, 0x5C, 0x24, 0x18, 0x57, 0x48, 0x81,
         0xEC, 0xC0, 0x00, 0x00, 0x00, 0x48, 0x8B, 0x05,
-        0x2C, 0x6C, 0x95, 0x00,};
+        0xDC, 0x6F, 0x95, 0x00,
+    };
 static const unsigned char kExpectedCurrentWorldKey[28] = {
         0x48, 0x83, 0xEC, 0x28, 0x65, 0x48, 0x8B, 0x04,
         0x25, 0x58, 0x00, 0x00, 0x00, 0xB9, 0x10, 0x00,
         0x00, 0x00, 0x48, 0x8B, 0x00, 0x8B, 0x04, 0x01,
-        0x39, 0x05, 0x42, 0x71,};
+        0x39, 0x05, 0xF2, 0x75,
+    };
 static const unsigned char kExpectedResolver[16] = {
         0x48, 0x89, 0x5C, 0x24, 0x08, 0x4C, 0x8B, 0xD9,
         0x44, 0x0F, 0xB6, 0xD2, 0x48, 0xBB, 0xB3, 0x01,};
@@ -586,18 +588,18 @@ extern "C" __declspec(dllexport) void mod_init(void) {
     qol::obs::EventF(1, 2500, L"[Scarecrow] 已加载：观测层接入");
     // v-local：游戏版本闸门（village.exe 非 v1.32 build 26775982 则不启用）
     if (!qol::ExeBuildSupported()) {
-        Log("[Scarecrow] 游戏版本不匹配（非 build 26775982 / v1.32）→ 本 MOD 不启用\n");
+        Log("[Scarecrow] 游戏版本不匹配（非 build 27130486 / v1.33）→ 本 MOD 不启用\n");
         return;
     }
-    Log("[Scarecrow] mod_init 开始（build 26775982 / v1.32）");
+    Log("[Scarecrow] mod_init 开始（build 27130486 / v1.33）");
 
     // ---- HotConfig 热调参注册 ----
-    HotConfig_Register("scarecrow", (void*)&RVA_IS_PLACEMENT_GIMMICK, "RVA_IS_PLACEMENT_GIMMICK", HOT_RVA, 0x1e27d0);
-    HotConfig_Register("scarecrow", (void*)&RVA_PLACEMENT_LAND_PREDICATE, "RVA_PLACEMENT_LAND_PREDICATE", HOT_RVA, 0x1eb970);
-    HotConfig_Register("scarecrow", (void*)&RVA_PLACEMENT_OBJECT_PREDICATE, "RVA_PLACEMENT_OBJECT_PREDICATE", HOT_RVA, 0x1e4810);
-    HotConfig_Register("scarecrow", (void*)&RVA_GEOMETRY_INTERSECTION_WRAPPER, "RVA_GEOMETRY_INTERSECTION_WRAPPER", HOT_RVA, 0x6ea400);
-    HotConfig_Register("scarecrow", (void*)&RVA_CURRENT_WORLD_KEY, "RVA_CURRENT_WORLD_KEY", HOT_RVA, 0xe9a90);
-    HotConfig_Register("scarecrow", (void*)&RVA_RESOLVE_GEOMETRY_STATUS, "RVA_RESOLVE_GEOMETRY_STATUS", HOT_RVA, 0x6ddc70);
+    HotConfig_Register("scarecrow", (void*)&RVA_IS_PLACEMENT_GIMMICK, "RVA_IS_PLACEMENT_GIMMICK", HOT_RVA, 0x1e2410);
+    HotConfig_Register("scarecrow", (void*)&RVA_PLACEMENT_LAND_PREDICATE, "RVA_PLACEMENT_LAND_PREDICATE", HOT_RVA, 0x1eb5b0);
+    HotConfig_Register("scarecrow", (void*)&RVA_PLACEMENT_OBJECT_PREDICATE, "RVA_PLACEMENT_OBJECT_PREDICATE", HOT_RVA, 0x1e4450);
+    HotConfig_Register("scarecrow", (void*)&RVA_GEOMETRY_INTERSECTION_WRAPPER, "RVA_GEOMETRY_INTERSECTION_WRAPPER", HOT_RVA, 0x6ea050);
+    HotConfig_Register("scarecrow", (void*)&RVA_CURRENT_WORLD_KEY, "RVA_CURRENT_WORLD_KEY", HOT_RVA, 0xe96d0);
+    HotConfig_Register("scarecrow", (void*)&RVA_RESOLVE_GEOMETRY_STATUS, "RVA_RESOLVE_GEOMETRY_STATUS", HOT_RVA, 0x6dd8c0);
     HotConfig_Register("scarecrow", (void*)&GIMMICK_DATA_HOLDER_OFFSET, "GIMMICK_DATA_HOLDER_OFFSET", HOT_RVA, 0x240);
     HotConfig_Register("scarecrow", (void*)&GIMMICK_MODULE_NAME_OFFSET, "GIMMICK_MODULE_NAME_OFFSET", HOT_RVA, 0x0E0);
     HotConfig_Poll();

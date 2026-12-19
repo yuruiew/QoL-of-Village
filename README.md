@@ -1,24 +1,35 @@
-# QoL of Village — 静谧田园生活质量 MOD（v1.32 适配版）
+# QoL of Village — 静谧田园生活质量 MOD（v1.33 适配版）
 
-《Village in the Shade / 静谧田园》的 QoL MOD 套件，**面向 Steam build 26775982（v1.32）重新适配**。
+《Village in the Shade / 静谧田园》的 QoL MOD 套件，**面向 Steam build 27130486（v1.33）重新适配**。
 
-作者：**yuruiew**（v1.32 适配与维护）
+作者：**yuruiew**（v1.33 适配与维护）
 原始 MOD 作者：**PHJ & 消失的清风**（[phjwindy/QoL_of_Village](https://github.com/phjwindy/QoL_of_Village)）、**BigL233**、**gloaming**
 
-> ⚠️ 本仓库只适配 **build 26775982（village.exe 18,455,560 字节）**。其他版本请勿使用：地址是按该版本逐条验证定位的，装到别的版本上轻则失效、重则闪退。
+> ⚠️ 本仓库只适配 **build 27130486（village.exe 18,455,560 字节）**。其他版本请勿使用：地址是按该版本逐条验证定位的，装到别的版本上轻则失效、重则闪退。
+
+## v1.33 更新（2026-12-19）
+
+游戏自动更新到 build **27130486**（v1.33）。`village.exe` 大小与上版**完全相同**（18,455,560 字节），只能靠整包 SHA-256 区分：
+
+- 整包 SHA-256：`3896339434828D0C87F035F78856E9A1BC40206B927E67C22C097732FB4297A2`
+- 头 64KB SHA-256：`49CFEB9E40B03F94C7E975C9B0144CE4047BAA5848B8D78FC9E264A30D7CBBAE`（tag `0x49CFEB9E40B03F94`）
+- 9 个 MOD 全部重新定位地址并重新编译，版本号各 +1；三套版本闸门与 9 个 `modinfo.txt`（`game_tag`）同步更新。
+- `QoL_hot.json` 按新地址整表重新生成（190 键），旧版热配置已失效。
+- MonsterMark 顺带修正了遗留多年的失效诊断回调表（仅 F7 诊断路径）。
+- 详见 `docs/RELEASE_NOTES_v1.33.md` 与 `docs/技术复盘_v1.33适配记录.md`。本版尚未进游戏逐项复测。
 
 ---
 
 ## 下载
 
-- **二进制包**：`releases/VillageQoL_v1.32_build26775982.zip`（729 KB / 27 项）
+- **二进制包**：`releases/VillageQoL_v1.33_build27130486.zip`（708 KB / 27 项）
 - **源码**：本仓库 `source/` 目录，8 个功能 MOD + `ModManager` + `QoL_Shared` 共享框架 + `PluginTemplate` 脚手架
-- 包内附 `README_使用说明.md`（玩家向）、`技术复盘_v1.32适配记录.md`（开发者向）、`文件清单.txt`（逐文件 SHA-256）
+- 包内附 `README_使用说明.md`（玩家向）、`技术复盘_v1.33适配记录.md`（开发者向）、`文件清单.txt`（逐文件 SHA-256）
 
 ## 安装（三步）
 
 1. **装加载器**（只需一次）：关闭游戏 → 进入游戏根目录（Steam 右键 → 管理 → 浏览本地文件）→ 把原版 `steam_api64.dll`（317,080 字节）改名为 `steam_api64_org.dll` → 把包内 `steam_api64.dll`（178,176 字节）复制进去。
-2. **装 MOD**：把包内 `Mods\` 下的 9 个子文件夹原样复制到游戏根目录的 `Mods\`（例如 `Mods\AutoFish_v1.6.10\autofish.dll`）。
+2. **装 MOD**：把包内 `Mods\` 下的 9 个子文件夹原样复制到游戏根目录的 `Mods\`（例如 `Mods\AutoFish_v1.6.11\autofish.dll`）。
 3. **开玩**：从 Steam 启动，MOD 自动加载。首次加载成功后游戏根目录会出现 `故障日志\` 文件夹。
 
 **懒人法**：直接双击 `install.bat`，或把游戏目录 / `village.exe` 拖到 `install.bat` 上。
@@ -46,21 +57,21 @@
 
 | MOD | 版本 | 功能 | 触发 | 状态 |
 |---|---|---|---|---|
-| ModManager | v1.2.23 | 加载器：版本闸门、MOD 启停、`待用MOD\` 让位 | 自动 | ✅ 8/8 适配 |
-| MonsterMark | v1.1.4 | 夜间地图标记幽灵老鼠 / 宝箱怪；书页与机件位置 | 开图自动 | ✅ 实测（1567 对象、27 标记） |
-| Scarecrow | v1.0.14 | 稻草人与洒水器可放同一格 | 放置时自动 | ✅ 实测 |
-| AutoFish | v1.6.10 | 自动钓鱼：咬钩、小游戏、收杆、重抛 | 手动抛竿一次后接管 | ✅ 实测（2 循环） |
-| SaveGuard | v1.3.18 | 存档快照备份 + SHA-256 校验 | 启动后自动 | ✅ 实测 |
-| MineHelper | v1.0.22 | 矿洞最多敲 5 块石头必出下一层 | 进洞自动 | ✅ 实测 |
-| HuntOneShot | v1.1.21 | 弓箭对猎物一击必杀 | `F6` | ✅ 实测（700 tick） |
-| AutoPet | v0.6.14 | 每天自动抚摸全部家畜，可调好感倍率 | 跨日自动 | 🔧 已适配待实测 |
-| BirthdayReminder | v1.2.1 | 当天生日 NPC 屏幕提醒，送礼后自动隐藏 | 自动 | 🔧 已适配待实测 |
+| ModManager | v1.2.27 | 加载器：版本闸门、MOD 启停、`待用MOD\` 让位 | 自动 | 🔧 已重定位待实测（9/9 适配） |
+| MonsterMark | v1.1.5 | 夜间地图标记幽灵老鼠 / 宝箱怪；书页与机件位置 | 开图自动 | 🔧 已重定位待实测（v1.32 实测通过） |
+| Scarecrow | v1.0.15 | 稻草人与洒水器可放同一格 | 放置时自动 | 🔧 已重定位待实测（v1.32 实测通过） |
+| AutoFish | v1.6.11 | 自动钓鱼：咬钩、小游戏、收杆、重抛 | 手动抛竿一次后接管 | 🔧 已重定位待实测（v1.32 实测通过） |
+| SaveGuard | v1.3.19 | 存档快照备份 + SHA-256 校验 | 启动后自动 | 🔧 已重定位待实测 |
+| MineHelper | v1.0.23 | 矿洞最多敲 5 块石头必出下一层 | 进洞自动 | 🔧 已重定位待实测（v1.32 实测通过） |
+| HuntOneShot | v1.1.22 | 弓箭对猎物一击必杀 | `F6` | 🔧 已重定位待实测（v1.32 实测通过） |
+| AutoPet | v0.6.15 | 每天自动抚摸全部家畜，可调好感倍率 | 进档即摸 / 每 8 分钟补扫 | 🔧 已重定位待实测 |
+| BirthdayReminder | v1.2.2 | 当天生日 NPC 屏幕提醒，送礼后自动隐藏 | 自动 | 🔧 已重定位待实测 |
 
-`🔧` 表示代码已按新地址重定位、编译通过、逻辑校验通过，但还没在游戏里跑出完整效果。
+`🔧 已重定位待实测` 表示代码已按 build 27130486 的地址重定位、编译通过、字节校验通过，但本版尚未在游戏内逐项复测（v1.32 实测结论仅作参考）。
 
 ## 已知限制
 
-- **仅支持 build 26775982**。游戏更新后所有 MOD 会主动检测指纹不符并安全停用（不崩溃，但功能不生效）。
+- **仅支持 build 27130486**。游戏更新后所有 MOD 会主动检测指纹不符并安全停用（不崩溃，但功能不生效）。
 - **MonsterMark 的"已收集"过滤未启用**。书页/机件的"是否已捡过"依赖三个未定位的访问器，已显式关闭（置 `0x0` + 空指针防护）。结果是**已收集过的书页/机件仍会显示标记**；怪物标记不受影响。
 - **SaveGuard 的崩溃点硬化未启用**。v1.32 目标函数签名变了（`+0` 期望 `4C` 实得 `28`），当前只做存档备份，不做崩溃拦截，日志显示 `crash_guard=0`。
 - **Scarecrow 依赖运行期字符串探测**。对象名偏移没有静态锚点，改为在几个候选偏移里找 `gimmick_` 开头的可读串；找不到时静默退回原版行为（不能同格），不会崩。
@@ -78,10 +89,11 @@ QoL-of-Village/
 ├── 游戏根目录/                   steam_api64.dll 加载器 + QoL_hot.json + qol_log.cfg
 ├── steam_api64.dll              桥接基座（MOD 加载器，178,176 字节）
 ├── releases/
-│   └── VillageQoL_v1.32_build26775982.zip
+│   └── VillageQoL_v1.33_build27130486.zip
 ├── docs/
 │   ├── README_使用说明.md        玩家向说明书
-│   ├── 技术复盘_v1.32适配记录.md  逐条地址的定位依据与踩坑
+│   ├── 技术复盘_v1.33适配记录.md  逐条地址的定位依据与踩坑
+│   ├── RELEASE_NOTES_v1.33.md   发布说明
 │   └── 文件清单.txt              逐文件 SHA-256
 ├── source/
 │   ├── QoL_Shared/              共享框架（24 个模块）
@@ -97,7 +109,7 @@ QoL-of-Village/
     └── (地址重定位 / 门禁复刻脚本，见 tools/README.md)
 ```
 
-> `source/` 只放**已适配 v1.32 并验证过**的 MOD。原合集里的 AutoHarvest、ChestSort、Sower、SickleHarvest、SelfServiceStore、TimeFreeze、EyeFix、CameraZoom、AutoHarvest、ProductionAuto 等仍停留在 v1.30 地址，直接编译会装错 hook，**因此没有收录**。
+> `source/` 只放**已适配 v1.33 并验证过**的 MOD。原合集里的 AutoHarvest、ChestSort、Sower、SickleHarvest、SelfServiceStore、TimeFreeze、EyeFix、CameraZoom、AutoHarvest、ProductionAuto 等仍停留在 v1.30 地址，直接编译会装错 hook，**因此没有收录**。
 
 ## 共享框架（QoL_Shared）
 
@@ -128,9 +140,9 @@ QoL-of-Village/
 当前指纹：
 
 ```text
-village.exe  size = 18455560 (0x1199A48)
-             tag  = 0xD59E672D305491BB
-             sha256 = A9076F80C1963102D7DA1A2630E005AD346F09FE8F7C6B0DE2A47B944890024EF
+village.exe  size = 18455560 (0x1199A48)   ← 与 v1.32 相同，必须靠哈希区分
+tag  = 0x49CFEB9E40B03F94                     (头 64KB SHA-256 前 8 字节)
+sha256 = 3896339434828D0C87F035F78856E9A1BC40206B927E67C22C097732FB4297A2
 ```
 
 ## 构建
@@ -147,7 +159,7 @@ python tools/deploy.py --rollback 20261206_195144
 
 ## 地址适配方法（摘要）
 
-完整版见 `docs/技术复盘_v1.32适配记录.md`，要点：
+完整版见 `docs/技术复盘_v1.33适配记录.md`，要点：
 
 1. **证据分级**：RTTI 链 > 期望字节唯一命中（位移通配）> 调用点 `E8/E9` 反算 > 簇偏移投票。
 2. **簇偏移按代码区分段**，不能统一套用：0x0E/0x0F `+0xA20`、0x11 `+0xC20`、0x17 `+0x1150`、0x19 `+0x13A0`、0x1D `+0x1560`、0x21/0x2F/0x30 `+0x22B0`、0x4C `+0x2770`、0x75 `+0x2F00`。

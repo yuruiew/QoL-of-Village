@@ -106,16 +106,16 @@ using u8  = std::uint8_t;
 // ============================================================
 
 // ---- 锚点 RVA ----
-static volatile uintptr_t RVA_VT_HUNT_LEA = 0xEA755;   // 20261028: 0xE7465→0xE9D35 (AOB 64B 通配唯一命中, Δ+0x28D0 与 CLOCK_LEA 同簇)   // lea rax,[rip+..]（引用动物 vtable）
-static volatile uintptr_t RVA_CLOCK_LEA    = 0x10CACE;   // mov rax,[rip+..]（全局时钟指针；20261028: 0xE05D3→0xE2EA3, AOB 唯一命中, 目标=0x111CC90=新GAME_ROOT）
-static volatile uintptr_t RVA_VT_HUNT      = 0xE45568;  // 20261028: 0xE27A08→0xE422D8 (由新锚点 lea disp 实算; 新旧 vtable 同构 [p,p+0xDF0,+0x10,+0x10])
+static volatile uintptr_t RVA_VT_HUNT_LEA = 0xea395;   // 20261028: 0xE7465→0xE9D35 (AOB 64B 通配唯一命中, Δ+0x28D0 与 CLOCK_LEA 同簇)   // lea rax,[rip+..]（引用动物 vtable）
+static volatile uintptr_t RVA_CLOCK_LEA    = 0x10c70e;   // mov rax,[rip+..]（全局时钟指针；20261028: 0xE05D3→0xE2EA3, AOB 唯一命中, 目标=0x111CC90=新GAME_ROOT）
+static volatile uintptr_t RVA_VT_HUNT      = 0xe454b8;  // 20261028: 0xE27A08→0xE422D8 (由新锚点 lea disp 实算; 新旧 vtable 同构 [p,p+0xDF0,+0x10,+0x10])
 
 // ---- clock 读链（与 MineHelper/AutoPet 一致）----
 static volatile uintptr_t CLOCK_SAVE_0x208 = 0x208;      // save = *(base + 0x208)（解引用）
 static volatile uintptr_t SAVE_RAW_SECOND  = 0x3270;     // save + 0x3270 = raw_second (i64)
 
 // ---- v1.0.7 场景指纹链（root→mapOwner→mapInfo→spatialOwner，与 AutoPet 同源实测）----
-static volatile uintptr_t RVA_GAME_ROOT = 0x11210A0;  // 全局根指针（clock 对象）
+static volatile uintptr_t RVA_GAME_ROOT = 0x1121190;  // 全局根指针（clock 对象）
 static volatile uintptr_t ROOT_MAP_OWNER    = 0x268;
 static volatile uintptr_t MAP_INFO_OFF      = 0x0d8;
 static volatile uintptr_t MAP_SPATIAL_OWNER = 0x030;
@@ -1084,12 +1084,12 @@ BOOL APIENTRY DllMain(HMODULE hModule, DWORD reason, LPVOID) {
         Log("[HuntOneShot] 游戏版本不匹配（非 v1.20 build 25311578）→ 本 MOD 不启用\n");
         return TRUE;
     }
-        HotConfig_Register("huntoneshot", (void*)&RVA_VT_HUNT_LEA,      "RVA_VT_HUNT_LEA",      HOT_RVA, 0xE9D35);
-        HotConfig_Register("huntoneshot", (void*)&RVA_CLOCK_LEA,        "RVA_CLOCK_LEA",        HOT_RVA, 0xE2EA3);
-        HotConfig_Register("huntoneshot", (void*)&RVA_VT_HUNT,          "RVA_VT_HUNT",          HOT_RVA, 0xE422D8);
+        HotConfig_Register("huntoneshot", (void*)&RVA_VT_HUNT_LEA,      "RVA_VT_HUNT_LEA",      HOT_RVA, 0xea395);
+        HotConfig_Register("huntoneshot", (void*)&RVA_CLOCK_LEA,        "RVA_CLOCK_LEA",        HOT_RVA, 0x10c70e);
+        HotConfig_Register("huntoneshot", (void*)&RVA_VT_HUNT,          "RVA_VT_HUNT",          HOT_RVA, 0xe454b8);
         HotConfig_Register("huntoneshot", (void*)&CLOCK_SAVE_0x208,     "CLOCK_SAVE_0x208",     HOT_RVA, 0x208);
         HotConfig_Register("huntoneshot", (void*)&SAVE_RAW_SECOND,      "SAVE_RAW_SECOND",      HOT_RVA, 0x3270);
-        HotConfig_Register("huntoneshot", (void*)&RVA_GAME_ROOT,        "RVA_GAME_ROOT",        HOT_RVA, 0x111cc90);
+        HotConfig_Register("huntoneshot", (void*)&RVA_GAME_ROOT,        "RVA_GAME_ROOT",        HOT_RVA, 0x1121190);
         HotConfig_Register("huntoneshot", (void*)&ROOT_MAP_OWNER,      "ROOT_MAP_OWNER",       HOT_RVA, 0x268);
         HotConfig_Register("huntoneshot", (void*)&MAP_INFO_OFF,        "MAP_INFO_OFF",         HOT_RVA, 0x0d8);
         HotConfig_Register("huntoneshot", (void*)&MAP_SPATIAL_OWNER,   "MAP_SPATIAL_OWNER",    HOT_RVA, 0x030);

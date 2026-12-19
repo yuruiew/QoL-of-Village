@@ -136,19 +136,19 @@
 // ============================================================
 // 版本常量（build 26775982 / v1.32）
 // ============================================================
-static constexpr const char* AUTOPET_VERSION = "v0.6.14+fix1207";
+static constexpr const char* AUTOPET_VERSION = "v0.6.15";
 
 // 逆向定位的 RVA（build 25311578）
 namespace rva {
     // CLivestockStatus vtable（主继承层级，有最多槽位）
-    static volatile uintptr_t LIVESTOCK_VTABLE = 0xE47820;   // 20261028: RTTI 链反查(CLivestockStatus TD 0x108f410→COL 0xED05A0→vtable 唯一)
+    static volatile uintptr_t LIVESTOCK_VTABLE = 0xe47550;   // 20261028: RTTI 链反查(CLivestockStatus TD 0x108f410→COL 0xED05A0→vtable 唯一)
     // CCreatureStatus vtable
-    static volatile uintptr_t CREATURE_VTABLE = 0xE455B8;   // 20261028: RTTI 反查(CCreatureStatus→COL 0xECCC28)
+    static volatile uintptr_t CREATURE_VTABLE = 0xe45508;   // 20261028: RTTI 反查(CCreatureStatus→COL 0xECCC28)
     // CCom_Unit_Livestock vtable
-    static volatile uintptr_t COM_UNIT_LIVESTOCK_VTABLE = 0xE54EF8;   // 20261028: RTTI 反查(CCom_Unit_Livestock→COL 0xEE6D50)
+    static volatile uintptr_t COM_UNIT_LIVESTOCK_VTABLE = 0xe54e78;   // 20261028: RTTI 反查(CCom_Unit_Livestock→COL 0xEE6D50)
 
     // ---- 世界上下文（复用 ChestSort 链路；v0.5.6 恢复地图链作为游戏内门禁） ----
-    static volatile uintptr_t GAME_ROOT = 0x11210A0;  // 全局根指针（20261028: build 25640656，对齐 QoL_Shared/state.cpp）
+    static volatile uintptr_t GAME_ROOT = 0x1121190;  // 全局根指针（20261028: build 25640656，对齐 QoL_Shared/state.cpp）
     static volatile uintptr_t ROOT_PLAYER_OFFSET = 0x208;
     static volatile uintptr_t ROOT_MAP_OWNER_OFFSET = 0x268;
     static volatile uintptr_t MAP_INFO_OFFSET = 0x0d8;
@@ -180,7 +180,7 @@ namespace rva {
 
     // ---- v0.3.0 新增：原生结算函数（AOB + 脚本锚点交叉验证） ----
     // LOVE_SETTER：ScriptCommand::LivestockSetLoveRate 交叉验证（v1.20: 0x4AE4E7 调用 -> 0x2A0D50）
-    static volatile uintptr_t LOVE_SETTER = 0x2AB660;   // 20261028: AOB 0/64 唯一命中
+    static volatile uintptr_t LOVE_SETTER = 0x2ab2a0;   // 20261028: AOB 0/64 唯一命中
     // RATE_MODIFIER：ScriptCommand::LivestockGetLoveRate
     // v1.32 实证（2026-12-07）：调用点 0x4C741E `call 0x13EEA0`，前后语义为
     //   rax = f(playerStatus, 11) → lea ecx,[rax+0x64] → imul(÷100) → add edx,[rdi+0x300] → loveSetter
@@ -188,9 +188,9 @@ namespace rva {
     // 除 disp32 外逐字节相同，所以旧的 9 字节 prologue 校验照样能过，但调的是错的函数，
     // 返回垃圾 → scaledDelta 越界 → 静默 return False → HUD 显示「已抚摸 0/N」。
     // 教训：prologue 撞车时，只能靠**调用点语义**定案，字节签名只能证明「没跑偏到别的段」。
-    static volatile uintptr_t RATE_MODIFIER = 0x13EEA0;
+    static volatile uintptr_t RATE_MODIFIER = 0x13eae0;
     // STATUS_SETTER：map 写入语义（写 status+0x10 的 "caress" 键），16 字节签名 + prologue 验证
-    static volatile uintptr_t STATUS_SETTER = 0x15CD40;  // 20261028: AOB 0/64 唯一命中
+    static volatile uintptr_t STATUS_SETTER = 0x15c980;  // 20261028: AOB 0/64 唯一命中
 }
 
 // ============================================================
@@ -1201,16 +1201,16 @@ extern "C" __declspec(dllexport) void mod_init(void) {
     qol::obs::EventF(1, 2500, L"[AutoPet] \u5DF2\u542F\u7528 \u00B7 \u72B6\u6001\u63D0\u793A\u5DF2\u63A5\u5165");
     // v-local：游戏版本闸门（village.exe 非 v1.20 build 25311578 则不启用）
     if (!qol::ExeBuildSupported()) {
-        Log("[AutoPet] 游戏版本不匹配（非 v1.32 build 26775982）→ 本 MOD 不启用\n");
+        Log("[AutoPet] 游戏版本不匹配（非 v1.33 build 27130486）→ 本 MOD 不启用\n");
         return;
     }
     Log("[autopet] mod_init() called");
 
     // ---- HotConfig 热调参注册 ----
-    HotConfig_Register("autopet", (void*)&rva::LIVESTOCK_VTABLE, "rva_LIVESTOCK_VTABLE", HOT_RVA, 0xE44350);
-    HotConfig_Register("autopet", (void*)&rva::CREATURE_VTABLE, "rva_CREATURE_VTABLE", HOT_RVA, 0xE42340);
-    HotConfig_Register("autopet", (void*)&rva::COM_UNIT_LIVESTOCK_VTABLE, "rva_COM_UNIT_LIVESTOCK_VTABLE", HOT_RVA, 0xE51C18);
-    HotConfig_Register("autopet", (void*)&rva::GAME_ROOT, "rva_GAME_ROOT", HOT_RVA, 0x111CC90);
+    HotConfig_Register("autopet", (void*)&rva::LIVESTOCK_VTABLE, "rva_LIVESTOCK_VTABLE", HOT_RVA, 0xe47550);
+    HotConfig_Register("autopet", (void*)&rva::CREATURE_VTABLE, "rva_CREATURE_VTABLE", HOT_RVA, 0xe45508);
+    HotConfig_Register("autopet", (void*)&rva::COM_UNIT_LIVESTOCK_VTABLE, "rva_COM_UNIT_LIVESTOCK_VTABLE", HOT_RVA, 0xe54e78);
+    HotConfig_Register("autopet", (void*)&rva::GAME_ROOT, "rva_GAME_ROOT", HOT_RVA, 0x1121190);
     HotConfig_Register("autopet", (void*)&rva::ROOT_PLAYER_OFFSET, "rva_ROOT_PLAYER_OFFSET", HOT_RVA, 0x208);
     HotConfig_Register("autopet", (void*)&rva::ROOT_MAP_OWNER_OFFSET, "rva_ROOT_MAP_OWNER_OFFSET", HOT_RVA, 0x268);
     HotConfig_Register("autopet", (void*)&rva::MAP_INFO_OFFSET, "rva_MAP_INFO_OFFSET", HOT_RVA, 0x0d8);
@@ -1223,9 +1223,9 @@ extern "C" __declspec(dllexport) void mod_init(void) {
     HotConfig_Register("autopet", (void*)&rva::SCAN_HOUR_FROM, "rva_SCAN_HOUR_FROM", HOT_INT, 7);
     HotConfig_Register("autopet", (void*)&rva::SCAN_HOUR_TO, "rva_SCAN_HOUR_TO", HOT_INT, 22);
     HotConfig_Register("autopet", (void*)&rva::GAIN_MULT, "gain_mult", HOT_INT, 1);        // v0.6.0: 好感倍率 1..100
-    HotConfig_Register("autopet", (void*)&rva::LOVE_SETTER, "rva_LOVE_SETTER", HOT_RVA, 0x2A9960);
-    HotConfig_Register("autopet", (void*)&rva::RATE_MODIFIER, "rva_RATE_MODIFIER", HOT_RVA, 0x13DD30);
-    HotConfig_Register("autopet", (void*)&rva::STATUS_SETTER, "rva_STATUS_SETTER", HOT_RVA, 0x15B9A0);
+    HotConfig_Register("autopet", (void*)&rva::LOVE_SETTER, "rva_LOVE_SETTER", HOT_RVA, 0x2ab2a0);
+    HotConfig_Register("autopet", (void*)&rva::RATE_MODIFIER, "rva_RATE_MODIFIER", HOT_RVA, 0x13eae0);
+    HotConfig_Register("autopet", (void*)&rva::STATUS_SETTER, "rva_STATUS_SETTER", HOT_RVA, 0x15c980);
     HotConfig_Register("autopet", (void*)&field::CA_MAP_BASE, "field_CA_MAP_BASE", HOT_RVA, 0x10);
     HotConfig_Register("autopet", (void*)&field::MAP_SENTINEL, "field_MAP_SENTINEL", HOT_RVA, 0x10);
     HotConfig_Register("autopet", (void*)&field::MAP_SIZE, "field_MAP_SIZE", HOT_RVA, 0x18);
@@ -1279,7 +1279,7 @@ BOOL APIENTRY DllMain(HMODULE h, DWORD reason, LPVOID /*lpReserved*/) {
     if (reason == DLL_PROCESS_ATTACH) {
         g_autopetModule = h;  // v0.5.0: HUD 需要模块句柄
         qol::SetLogName("autopet");
-        Log("[autopet] DllMain attach \u2014 %s build 26775982", AUTOPET_VERSION);
+        Log("[autopet] DllMain attach \u2014 %s build 27130486", AUTOPET_VERSION);
         g_feature.SafeInit();
         SetProcessDPIAware();  // 高 DPI 下 HUD 坐标对齐（避免模糊/偏移）
     } else if (reason == DLL_PROCESS_DETACH) {

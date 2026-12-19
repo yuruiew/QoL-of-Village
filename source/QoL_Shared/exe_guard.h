@@ -28,12 +28,12 @@
 
 namespace qol {
 
-// 当前适配版本：Village in the Shade build 26775982（v1.32）
+// 当前适配版本：Village in the Shade build 27130486（v1.33）
 // size = 18455560
-// head64k SHA-256 = D59E672D305491BB3E9A65522399DCE02CA760B4D532A6932D33AFA5CB536A45
-//                   ^^^^^^^^^^^^^^^^ 前 8 字节即 tag = 0xD59E672D305491BB
+// head64k SHA-256 = 49CFEB9E40B03F94C7E975C9B0144CE4047BAA5848B8D78FC9E264A30D7CBBAE
+//                   ^^^^^^^^^^^^^^^^ 前 8 字节即 tag = 0x49CFEB9E40B03F94
 inline constexpr unsigned long long kSupportedExeSize = 18455560ULL;
-inline constexpr unsigned long long kSupportedExeTag  = 0xD59E672D305491BBULL;
+inline constexpr unsigned long long kSupportedExeTag  = 0x49CFEB9E40B03F94ULL;
 
 struct ExeFingerprint {
     unsigned long long size = 0;

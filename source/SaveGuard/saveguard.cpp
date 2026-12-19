@@ -204,8 +204,8 @@ static bool PackageHashFile(const wchar_t* path, unsigned char output[32],
 }
 
 // ============================================================
-// VerifyExeBuild —— village.exe build 26775982（v1.32）指纹
-// exe size=18455560, SHA-256=A9076F80C1963102D7DA1A2630E005AD
+// VerifyExeBuild —— village.exe build 27130486（v1.33）指纹
+// exe size=18455560, SHA-256=3896339434828D0C87F035F78856E9A1
 //                   346F09FE8F7C6B0DE2A47B94489024EF（Python hashlib 实算）
 // 指纹不匹配时整体禁用巡检（fail-safe，游戏更新后等待版本适配）
 // ============================================================
@@ -252,17 +252,17 @@ static bool VerifyExeBuild() {
     BCryptDestroyHash(hHash);
     BCryptCloseAlgorithmProvider(hAlg, 0);
 
-    // build 26775982 (v1.32) SHA-256
+    // build 27130486 (v1.33) SHA-256
     static const unsigned char expected[32] = {
-        0xA9, 0x07, 0x6F, 0x80, 0xC1, 0x96, 0x31, 0x02,
-        0xD7, 0xDA, 0x1A, 0x26, 0x30, 0xE0, 0x05, 0xAD,
-        0x34, 0x6F, 0x09, 0xFE, 0x8F, 0x7C, 0x6B, 0x0D,
-        0xE2, 0xA4, 0x7B, 0x94, 0x48, 0x90, 0x24, 0xEF
+        0x38, 0x96, 0x33, 0x94, 0x34, 0x82, 0x8D, 0x0C,
+        0x87, 0xF0, 0x35, 0xF7, 0x88, 0x56, 0xE9, 0xA1,
+        0xBC, 0x40, 0x20, 0x6B, 0x92, 0x7E, 0x67, 0xC2,
+        0x2C, 0x09, 0x77, 0x32, 0xFB, 0x42, 0x97, 0xA2
     };
 
     bool match = memcmp(hash, expected, sizeof(hash)) == 0;
     if (match) {
-        Log("[SaveGuard] village.exe verified: build 26775982\n");
+        Log("[SaveGuard] village.exe verified: build 27130486\n");
     } else {
         Log("[SaveGuard] village.exe SHA-256 mismatch; patrol disabled safely\n");
     }
@@ -287,7 +287,7 @@ extern "C" __declspec(dllexport) void mod_init(void) {
     LogOpen("saveguard");
     qol::obs::Init(nullptr);  // v1.6.x: 统一观测层接入
     qol::obs::SetInt("saveguard", "ready", 0);
-    Log("[SaveGuard] mod_init — build 26775982 v1.32 v1.3.18（备份/校验启用；save_repair 未适配已禁用）\n");
+    Log("[SaveGuard] mod_init — build 27130486 v1.33 v1.3.19（备份/校验启用；save_repair 未适配已禁用）\n");
 
     g_module = GetModuleHandleW(nullptr);
 

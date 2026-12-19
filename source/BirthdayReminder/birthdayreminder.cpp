@@ -58,7 +58,7 @@ using i64 = std::int64_t;
 // ============================================================
 // 常量（v1.09 build 25094764）
 // ============================================================
-static volatile uintptr_t RVA_CLOCK_LEA    = 0x10CACE;  // mov rax,[rip+..] -> 0x10D4950
+static volatile uintptr_t RVA_CLOCK_LEA    = 0x10c70e;  // mov rax,[rip+..] -> 0x10D4950
 static volatile uintptr_t CLOCK_SAVE_0x208 = 0x208;     // save = *(base + 0x208)
 static volatile uintptr_t SAVE_RAW_SECOND  = 0x3270;    // save + 0x3270 = raw_second (i64)
 
@@ -72,7 +72,7 @@ static constexpr i64 SLEEP_DELTA_SEC = 600;   // 时间前进超过 10 游戏分
 //   定位依据：Lua 注册序列 —— lea rdx,[0x4CB050] → lua_pushcfunction(L,fn);
 //             lea rdx,[0xE7D2E0("NpcSendPresent")] → lua_setfield
 //             prologue 20B 逐字节一致，+0x36 处 movsxd rax,[rdx+r14] 与旧注释吻合
-static volatile uintptr_t RVA_NPC_SEND_PRESENT = 0x4CB050;
+static volatile uintptr_t RVA_NPC_SEND_PRESENT = 0x4caca0;
 static constexpr int GIFT_PATCH_LEN    = 12;   // mov rax,imm64(10) + jmp rax(2)
 static constexpr int GIFT_PROLOGUE_LEN = 20;   // 4 条 mov（5 字节 each），恰为指令边界
 
@@ -672,10 +672,10 @@ BOOL APIENTRY DllMain(HMODULE hModule, DWORD reason, LPVOID) {
         Log("[BirthdayReminder] 游戏版本不匹配（非 v1.20 build 25311578）→ 本 MOD 不启用\n");
         return TRUE;
     }
-        HotConfig_Register("birthdayreminder", (void*)&RVA_CLOCK_LEA,        "RVA_CLOCK_LEA",        HOT_RVA, 0xE2EA3);
+        HotConfig_Register("birthdayreminder", (void*)&RVA_CLOCK_LEA,        "RVA_CLOCK_LEA",        HOT_RVA, 0x10c70e);
         HotConfig_Register("birthdayreminder", (void*)&CLOCK_SAVE_0x208,     "CLOCK_SAVE_0x208",     HOT_RVA, 0x208);
         HotConfig_Register("birthdayreminder", (void*)&SAVE_RAW_SECOND,      "SAVE_RAW_SECOND",      HOT_RVA, 0x3270);
-        HotConfig_Register("birthdayreminder", (void*)&RVA_NPC_SEND_PRESENT, "RVA_NPC_SEND_PRESENT", HOT_RVA, 0x4CB050);
+        HotConfig_Register("birthdayreminder", (void*)&RVA_NPC_SEND_PRESENT, "RVA_NPC_SEND_PRESENT", HOT_RVA, 0x4caca0);
         HotConfig_Poll();
         HotConfig_DumpCE("birthdayreminder");
         if (!Preflight()) {
@@ -691,7 +691,7 @@ BOOL APIENTRY DllMain(HMODULE hModule, DWORD reason, LPVOID) {
         g_running = 1;
         g_hHud    = CreateThread(nullptr, 0, HudThread, nullptr, 0, nullptr);
         g_hWorker = CreateThread(nullptr, 0, WorkerThread, nullptr, 0, nullptr);
-        Log("[br] BirthdayReminder v1.2.1 loaded; base=%p\n",
+        Log("[br] BirthdayReminder v1.2.2 loaded; base=%p\n",
             reinterpret_cast<void*>(g_exeBase));
     } else if (reason == DLL_PROCESS_DETACH) {
         qol::obs::Shutdown();  // v1.6.x: 解观测层映射（仅本 DLL 视图）

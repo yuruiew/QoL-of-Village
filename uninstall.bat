@@ -1,7 +1,7 @@
 @echo off
 chcp 936 >nul 2>&1
 setlocal enabledelayedexpansion
-title ╬╡звлОт╟ QoL Mod лв╪Ч v1.32 - п╤тьфВ
+title ╬╡звлОт╟ QoL Mod лв╪Ч v1.33 - п╤тьфВ
 
 set "PACK=%~dp0"
 if "%PACK:~-1%"=="\" set "PACK=%PACK:~0,-1%"
@@ -21,7 +21,7 @@ if not defined STAMP set "STAMP=R%RANDOM%"
 
 
 echo ==========================================================
-echo    ╬╡звлОт╟ QoL Mod лв╪Ч v1.32  ^|  п╤тьфВ
+echo    ╬╡звлОт╟ QoL Mod лв╪Ч v1.33  ^|  п╤тьфВ
 echo ==========================================================
 echo.
 

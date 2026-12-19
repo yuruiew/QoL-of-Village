@@ -65,7 +65,7 @@
 // 开启方式：游戏根 qol_log.cfg 写 level=1（约 1s 生效，免重编免重启）；缺省/level=0 为静默。
 
 // 版本号
-#define MODMANAGER_VERSION L"v1.2.26"
+#define MODMANAGER_VERSION L"v1.2.27"
 
 // ============================================================
 // 手柄输入（三路混合：XInput 线程 + HID 直读 DualSense 线程 + joyGetPosEx 回退）
@@ -4137,7 +4137,7 @@ extern "C" __declspec(dllexport) void mod_init(void) {
     qol::obs::Init(nullptr);  // v1.6.x: 统一观测层接入
     qol::obs::SetInt("modmanager", "ready", 1);
     qol::obs::EventF(1, 2500, L"[ModManager] 已加载：观测层接入");
-    Log("[ModManager] mod_init — v1.2.26 build 25640656 v1.30\n");
+    Log("[ModManager] mod_init — v1.2.27 build 27130486 v1.33\n");
 
     g_gameDir    = GetGameDir();
     g_modsDir    = g_gameDir + L"\\Mods";

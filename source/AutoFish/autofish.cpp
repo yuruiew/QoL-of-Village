@@ -79,9 +79,9 @@ struct PatchPoint {
 };
 
 static PatchPoint g_fishingPoints[3] = {
-    { 0x3a9a6d, 6, { 0x0F, 0x84, 0x81, 0x01, 0x00, 0x00 }, "minigame settle-gate" },
-    { 0x3a9aa4, 6, { 0x0F, 0x85, 0x77, 0x01, 0x00, 0x00 }, "note-hit check"      },
-    { 0x21d97e, 2, { 0x74, 0x1D },                         "auto reel-in"         },
+    { 0x3a96ad, 6, { 0x0F, 0x84, 0x81, 0x01, 0x00, 0x00 }, "minigame settle-gate" },
+    { 0x3a96e4, 6, { 0x0F, 0x85, 0x77, 0x01, 0x00, 0x00 }, "note-hit check"      },
+    { 0x21d5be, 2, { 0x74, 0x1D },                         "auto reel-in"         },
 };
 
 static const unsigned char kNops[8] = {
@@ -97,42 +97,42 @@ static const unsigned char kNops[8] = {
 //   按 Δ+0x30F0（与 success_gate/cancel_request/phase4_finish/no_trash 同基准）
 //   定位到 0x21D036：`48 8B 05 53 FC EF 00 48 8B 88 08 02`，与旧值仅 rip-rel
 //   位移不同，后 5 字节完全一致 —— 唯一正确候选。
-static volatile uintptr_t RVA_FISHING_COMMON_EXIT          = 0x21EAD6;
-static volatile uintptr_t RVA_FISHING_COMMON_EXIT_CONTINUE  = 0x21EADD;
-static volatile uintptr_t RVA_FISHING_UPDATE_EPILOGUE       = 0x21EB51;
+static volatile uintptr_t RVA_FISHING_COMMON_EXIT          = 0x21e716;
+static volatile uintptr_t RVA_FISHING_COMMON_EXIT_CONTINUE  = 0x21e71d;
+static volatile uintptr_t RVA_FISHING_UPDATE_EPILOGUE       = 0x21e791;
 
-static volatile uintptr_t RVA_FISHING_SUCCESS_COMPLETION_GATE = 0x21E987;
-static volatile uintptr_t RVA_FISHING_SUCCESS_GATE_CONTINUE   = 0x21E98E;
+static volatile uintptr_t RVA_FISHING_SUCCESS_COMPLETION_GATE = 0x21e5c7;
+static volatile uintptr_t RVA_FISHING_SUCCESS_GATE_CONTINUE   = 0x21e5ce;
 
-static volatile uintptr_t RVA_FISHING_CANCEL_REQUEST         = 0x21D4F3;
-static volatile uintptr_t RVA_FISHING_CANCEL_REQUEST_CONTINUE = 0x21D4FE;
+static volatile uintptr_t RVA_FISHING_CANCEL_REQUEST         = 0x21d133;
+static volatile uintptr_t RVA_FISHING_CANCEL_REQUEST_CONTINUE = 0x21d13e;
 
-static volatile uintptr_t RVA_FISHING_PHASE4_FINISH          = 0x21E805;
-static volatile uintptr_t RVA_FISHING_PHASE4_CLEANUP         = 0x21E80E;
-static volatile uintptr_t RVA_FISHING_PHASE4_NATIVE_CONTINUE = 0x21E80D;
-static volatile uintptr_t RVA_FISHING_NATIVE_ACTION_FINISH   = 0x2169B0;
+static volatile uintptr_t RVA_FISHING_PHASE4_FINISH          = 0x21e445;
+static volatile uintptr_t RVA_FISHING_PHASE4_CLEANUP         = 0x21e44e;
+static volatile uintptr_t RVA_FISHING_PHASE4_NATIVE_CONTINUE = 0x21e44d;
+static volatile uintptr_t RVA_FISHING_NATIVE_ACTION_FINISH   = 0x2165f0;
 
 // v1.20: vtable RVA 通过 RTTI 链定位（.?AVCState_Player_FishingRod@@），槽位镜像 64/64 字节验证
-static volatile uintptr_t RVA_FISHING_VTABLE          = 0xE56690; // v1.5.3: v1.20 RTTI 定位
-static volatile uintptr_t RVA_FISHING_GAME_ROOT_SLOT = 0x11210A0;
+static volatile uintptr_t RVA_FISHING_VTABLE          = 0xe564d0; // v1.5.3: v1.20 RTTI 定位
+static volatile uintptr_t RVA_FISHING_GAME_ROOT_SLOT = 0x1121190;
 
 // v1.20: save_data vtable = CSaveData vtable 已知映射（0xE0B3D8 -> 0xE2D838）
 //         保留 warn-only 模式，不影响钓鱼功能（仅时钟读取用）
-static volatile uintptr_t RVA_FISHING_SAVE_DATA_VTABLE = 0xE48230; // v1.5.3: v1.20 已知映射，非钓鱼路径
+static volatile uintptr_t RVA_FISHING_SAVE_DATA_VTABLE = 0xe4a170; // v1.5.3: v1.20 已知映射，非钓鱼路径
 
-static volatile uintptr_t RVA_FISHING_MONITOR_TARGET  = 0x21CFC0;
+static volatile uintptr_t RVA_FISHING_MONITOR_TARGET  = 0x21cc00;
 // ---- InstallFishingLoopHook 内部验证用 RVA（移至文件作用域以支持 HotConfig 注册）----
-static volatile uintptr_t RVA_SUCCESS_EXIT_JUMP   = 0x21E9E0;
-static volatile uintptr_t RVA_DIRECT_NULL_EXIT    = 0x21E991;
-static volatile uintptr_t RVA_STATE_DISPATCH       = 0x21D010;
-static volatile uintptr_t RVA_SUCCESS_PHASE        = 0x21DCE4;
+static volatile uintptr_t RVA_SUCCESS_EXIT_JUMP   = 0x21e620;
+static volatile uintptr_t RVA_DIRECT_NULL_EXIT    = 0x21e5d1;
+static volatile uintptr_t RVA_STATE_DISPATCH       = 0x21cc50;
+static volatile uintptr_t RVA_SUCCESS_PHASE        = 0x21d924;
 
 // ---- 垃圾排除 ----
 // Hook 点在钓鱼 update 函数内部（update RVA + 0x2C95，v1.20）
 // 5 字节 anchor: test r15d, r15d; jle +0x4C
-static volatile uintptr_t RVA_NO_TRASH_HOOK = 0x21FC55;
-static volatile uintptr_t RVA_NO_TRASH_CONTINUE = 0x21FC5A;   // hook + 5（非垃圾路径跳回点）
-static volatile uintptr_t RVA_NO_TRASH_SKIP_TARGET = 0x21FCA6; // hook + 5 + 0x4C（垃圾路径跳过点）
+static volatile uintptr_t RVA_NO_TRASH_HOOK = 0x21f895;
+static volatile uintptr_t RVA_NO_TRASH_CONTINUE = 0x21f89a;   // hook + 5（非垃圾路径跳回点）
+static volatile uintptr_t RVA_NO_TRASH_SKIP_TARGET = 0x21f8e6; // hook + 5 + 0x4C（垃圾路径跳过点）
 static const unsigned char NO_TRASH_ANCHOR[5] = {
     0x45, 0x85, 0xFF, 0x7E, 0x4C  // test r15d, r15d; jle +0x4C
 };
@@ -513,7 +513,7 @@ static bool InstallFishingLoopHook() {
     //   与实际 0x89 不符，即使地址正确也会 memcmp 失败。现按 0x21D036 实读重捕，
     //   7 字节完整给出（含本 build 的 rip-rel 位移 53 FC EF 00）。
     static const unsigned char expectedCommonExit[7] = {
-        0x48, 0x8B, 0x05, 0xC3, 0x25, 0xF0, 0x00
+        0x48, 0x8B, 0x05, 0x73, 0x2A, 0xF0, 0x00,
     };
     static const unsigned char expectedCancelPhase[11] = {
         0x41, 0xC7, 0x86, 0xDC, 0x01, 0x00, 0x00, 0x07, 0x00, 0x00, 0x00
@@ -1636,8 +1636,8 @@ static void RestoreAllHooks() {
     if (g_fishingLoopReady) {
         // common_exit: 7 字节原始字节
         static const unsigned char loopCommonExit[7] = {
-            0x48, 0x8B, 0x05, 0x63, 0x2C, 0xEE, 0x00
-        };
+        0x48, 0x8B, 0x05, 0x73, 0x2A, 0xF0, 0x00,
+    };
         WriteMem(reinterpret_cast<void*>(base + RVA_FISHING_COMMON_EXIT),
                  loopCommonExit, sizeof(loopCommonExit));
         // success_gate: 7 字节原始字节
@@ -1661,8 +1661,8 @@ static void RestoreAllHooks() {
         unsigned char* target = reinterpret_cast<unsigned char*>(
             base + RVA_FISHING_PHASE4_FINISH);
         static const unsigned char postCatchOriginal[8] = {
-            0x49, 0x8B, 0xCE, 0xE8, 0x63, 0x81, 0xFF, 0xFF
-        };
+        0x49, 0x8B, 0xCE, 0xE8, 0xA3, 0x81, 0xFF, 0xFF,
+    };
         WriteMem(target, postCatchOriginal, sizeof(postCatchOriginal));
         g_fishingPostCatchReady = false;
         Log("[AutoFish] unload: post-catch hook restored\n");
@@ -1698,25 +1698,25 @@ extern "C" __declspec(dllexport) void mod_init(void) {
         Log("[AutoFish] 游戏版本不匹配（非 v1.20 build 25311578）→ 本 MOD 不启用\n");
         return;
     }
-    Log("[AutoFish] mod_init 开始 (v1.6.10 v1.32)");
-    HotConfig_Register("autofish", (void*)&RVA_FISHING_COMMON_EXIT, "RVA_FISHING_COMMON_EXIT", HOT_RVA, 0x21D036);
-    HotConfig_Register("autofish", (void*)&RVA_FISHING_COMMON_EXIT_CONTINUE, "RVA_FISHING_COMMON_EXIT_CONTINUE", HOT_RVA, 0x21D03D);
-    HotConfig_Register("autofish", (void*)&RVA_FISHING_UPDATE_EPILOGUE, "RVA_FISHING_UPDATE_EPILOGUE", HOT_RVA, 0x21D0B1);
-    HotConfig_Register("autofish", (void*)&RVA_FISHING_SUCCESS_COMPLETION_GATE, "RVA_FISHING_SUCCESS_COMPLETION_GATE", HOT_RVA, 0x21CEE7);
-    HotConfig_Register("autofish", (void*)&RVA_FISHING_SUCCESS_GATE_CONTINUE, "RVA_FISHING_SUCCESS_GATE_CONTINUE", HOT_RVA, 0x21CEEE);
-    HotConfig_Register("autofish", (void*)&RVA_FISHING_CANCEL_REQUEST, "RVA_FISHING_CANCEL_REQUEST", HOT_RVA, 0x21BA53);
-    HotConfig_Register("autofish", (void*)&RVA_FISHING_CANCEL_REQUEST_CONTINUE, "RVA_FISHING_CANCEL_REQUEST_CONTINUE", HOT_RVA, 0x21BA5E);
-    HotConfig_Register("autofish", (void*)&RVA_FISHING_PHASE4_FINISH, "RVA_FISHING_PHASE4_FINISH", HOT_RVA, 0x21CD65);
-    HotConfig_Register("autofish", (void*)&RVA_FISHING_PHASE4_CLEANUP, "RVA_FISHING_PHASE4_CLEANUP", HOT_RVA, 0x21CD6E);
-    HotConfig_Register("autofish", (void*)&RVA_FISHING_PHASE4_NATIVE_CONTINUE, "RVA_FISHING_PHASE4_NATIVE_CONTINUE", HOT_RVA, 0x21CD6D);
-    HotConfig_Register("autofish", (void*)&RVA_FISHING_NATIVE_ACTION_FINISH, "RVA_FISHING_NATIVE_ACTION_FINISH", HOT_RVA, 0x214F10);
-    HotConfig_Register("autofish", (void*)&RVA_FISHING_VTABLE, "RVA_FISHING_VTABLE", HOT_RVA, 0xE53230);
-    HotConfig_Register("autofish", (void*)&RVA_FISHING_GAME_ROOT_SLOT, "RVA_FISHING_GAME_ROOT_SLOT", HOT_RVA, 0x111cc90);
-    HotConfig_Register("autofish", (void*)&RVA_FISHING_SAVE_DATA_VTABLE, "RVA_FISHING_SAVE_DATA_VTABLE", HOT_RVA, 0xE48230);
-    HotConfig_Register("autofish", (void*)&RVA_FISHING_MONITOR_TARGET, "RVA_FISHING_MONITOR_TARGET", HOT_RVA, 0x21B520);
-    HotConfig_Register("autofish", (void*)&RVA_NO_TRASH_HOOK, "RVA_NO_TRASH_HOOK", HOT_RVA, 0x21E1B5);
-    HotConfig_Register("autofish", (void*)&RVA_NO_TRASH_CONTINUE, "RVA_NO_TRASH_CONTINUE", HOT_RVA, 0x21E1BA);
-    HotConfig_Register("autofish", (void*)&RVA_NO_TRASH_SKIP_TARGET, "RVA_NO_TRASH_SKIP_TARGET", HOT_RVA, 0x21E206);
+    Log("[AutoFish] mod_init 开始 (v1.6.11 v1.33)");
+    HotConfig_Register("autofish", (void*)&RVA_FISHING_COMMON_EXIT, "RVA_FISHING_COMMON_EXIT", HOT_RVA, 0x21e716);
+    HotConfig_Register("autofish", (void*)&RVA_FISHING_COMMON_EXIT_CONTINUE, "RVA_FISHING_COMMON_EXIT_CONTINUE", HOT_RVA, 0x21e71d);
+    HotConfig_Register("autofish", (void*)&RVA_FISHING_UPDATE_EPILOGUE, "RVA_FISHING_UPDATE_EPILOGUE", HOT_RVA, 0x21e791);
+    HotConfig_Register("autofish", (void*)&RVA_FISHING_SUCCESS_COMPLETION_GATE, "RVA_FISHING_SUCCESS_COMPLETION_GATE", HOT_RVA, 0x21e5c7);
+    HotConfig_Register("autofish", (void*)&RVA_FISHING_SUCCESS_GATE_CONTINUE, "RVA_FISHING_SUCCESS_GATE_CONTINUE", HOT_RVA, 0x21e5ce);
+    HotConfig_Register("autofish", (void*)&RVA_FISHING_CANCEL_REQUEST, "RVA_FISHING_CANCEL_REQUEST", HOT_RVA, 0x21d133);
+    HotConfig_Register("autofish", (void*)&RVA_FISHING_CANCEL_REQUEST_CONTINUE, "RVA_FISHING_CANCEL_REQUEST_CONTINUE", HOT_RVA, 0x21d13e);
+    HotConfig_Register("autofish", (void*)&RVA_FISHING_PHASE4_FINISH, "RVA_FISHING_PHASE4_FINISH", HOT_RVA, 0x21e445);
+    HotConfig_Register("autofish", (void*)&RVA_FISHING_PHASE4_CLEANUP, "RVA_FISHING_PHASE4_CLEANUP", HOT_RVA, 0x21e44e);
+    HotConfig_Register("autofish", (void*)&RVA_FISHING_PHASE4_NATIVE_CONTINUE, "RVA_FISHING_PHASE4_NATIVE_CONTINUE", HOT_RVA, 0x21e44d);
+    HotConfig_Register("autofish", (void*)&RVA_FISHING_NATIVE_ACTION_FINISH, "RVA_FISHING_NATIVE_ACTION_FINISH", HOT_RVA, 0x2165f0);
+    HotConfig_Register("autofish", (void*)&RVA_FISHING_VTABLE, "RVA_FISHING_VTABLE", HOT_RVA, 0xe564d0);
+    HotConfig_Register("autofish", (void*)&RVA_FISHING_GAME_ROOT_SLOT, "RVA_FISHING_GAME_ROOT_SLOT", HOT_RVA, 0x1121190);
+    HotConfig_Register("autofish", (void*)&RVA_FISHING_SAVE_DATA_VTABLE, "RVA_FISHING_SAVE_DATA_VTABLE", HOT_RVA, 0xe4a170);
+    HotConfig_Register("autofish", (void*)&RVA_FISHING_MONITOR_TARGET, "RVA_FISHING_MONITOR_TARGET", HOT_RVA, 0x21cc00);
+    HotConfig_Register("autofish", (void*)&RVA_NO_TRASH_HOOK, "RVA_NO_TRASH_HOOK", HOT_RVA, 0x21f895);
+    HotConfig_Register("autofish", (void*)&RVA_NO_TRASH_CONTINUE, "RVA_NO_TRASH_CONTINUE", HOT_RVA, 0x21f89a);
+    HotConfig_Register("autofish", (void*)&RVA_NO_TRASH_SKIP_TARGET, "RVA_NO_TRASH_SKIP_TARGET", HOT_RVA, 0x21f8e6);
     HotConfig_Register("autofish", (void*)&FISHING_CURRENT_PHASE_OFFSET, "FISHING_CURRENT_PHASE_OFFSET", HOT_RVA, 0x1D8);
     HotConfig_Register("autofish", (void*)&FISHING_REQUESTED_PHASE_OFFSET, "FISHING_REQUESTED_PHASE_OFFSET", HOT_RVA, 0x1DC);
     HotConfig_Register("autofish", (void*)&FISHING_VALID_SPOT_OFFSET, "FISHING_VALID_SPOT_OFFSET", HOT_RVA, 0x270);
@@ -1725,10 +1725,10 @@ extern "C" __declspec(dllexport) void mod_init(void) {
     HotConfig_Register("autofish", (void*)&FISHING_WAIT_TICKS_OFFSET, "FISHING_WAIT_TICKS_OFFSET", HOT_RVA, 0x2F8);
     HotConfig_Register("autofish", (void*)&SAVE_DATA_OFFSET, "SAVE_DATA_OFFSET", HOT_RVA, 0x208);
     HotConfig_Register("autofish", (void*)&SAVE_RAW_SECOND_OFFSET, "SAVE_RAW_SECOND_OFFSET", HOT_RVA, 0x3270);
-    HotConfig_Register("autofish", (void*)&RVA_SUCCESS_EXIT_JUMP, "RVA_SUCCESS_EXIT_JUMP", HOT_RVA, 0x21CF40);
-    HotConfig_Register("autofish", (void*)&RVA_DIRECT_NULL_EXIT, "RVA_DIRECT_NULL_EXIT", HOT_RVA, 0x21CEF1);
-    HotConfig_Register("autofish", (void*)&RVA_STATE_DISPATCH, "RVA_STATE_DISPATCH", HOT_RVA, 0x21B570);
-    HotConfig_Register("autofish", (void*)&RVA_SUCCESS_PHASE, "RVA_SUCCESS_PHASE", HOT_RVA, 0x21C244);
+    HotConfig_Register("autofish", (void*)&RVA_SUCCESS_EXIT_JUMP, "RVA_SUCCESS_EXIT_JUMP", HOT_RVA, 0x21e620);
+    HotConfig_Register("autofish", (void*)&RVA_DIRECT_NULL_EXIT, "RVA_DIRECT_NULL_EXIT", HOT_RVA, 0x21e5d1);
+    HotConfig_Register("autofish", (void*)&RVA_STATE_DISPATCH, "RVA_STATE_DISPATCH", HOT_RVA, 0x21cc50);
+    HotConfig_Register("autofish", (void*)&RVA_SUCCESS_PHASE, "RVA_SUCCESS_PHASE", HOT_RVA, 0x21d924);
     HotConfig_Poll();
     HotConfig_DumpCE("autofish");
     // v1.5.0: 热键 9/F10 移除，开关改由 QoL 快捷菜单（F1）驱动
