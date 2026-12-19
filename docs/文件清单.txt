@@ -1,14 +1,14 @@
 静谧田园 QoL Mod 套件 v1.33 文件清单
 适用：build 27130486 / village.exe 18,455,560 字节
 village.exe SHA-256：3896339434828D0C87F035F78856E9A1BC40206B927E67C22C097732FB4297A2
-生成时间：2026-12-19
+生成时间：2026-12-20（含实测修正重打）
 ================================================================================================
 
 文件                                                             字节  SHA-256
 ------------------------------------------------------------------------------------------------
 Mods/AutoFish_v1.6.11/autofish.dll                         110592  5CC48272C3DF35340CBD0C80FAB41EF01145C54F2A1C38BCDA309D038228B345
 Mods/AutoFish_v1.6.11/modinfo.txt                             204  A2328439CB9614B216DA52C074DD910C0A757647A5827D378B2693CEB6C36811
-Mods/AutoPet_v0.6.15/autopet.dll                            98304  F27934CE04B9C513D6E0EDDE3E58A48182AAA29CD34574BD3225A5E055278E3E
+Mods/AutoPet_v0.6.15/autopet.dll                            98816  B58F9F9BB541B80F50E5DAB627283E64412E081BB1444A912DAA572AED03D838
 Mods/AutoPet_v0.6.15/modinfo.txt                              203  0733BDE8A9C526F5CE0B17137E1FD10CFC939AE3AD3F62386462EBDD6F1EA401
 Mods/BirthdayReminder_v1.2.2/birthdayreminder.dll           87552  DEC1FD190844AB824380BD18F31A5B235001251B3E8B685DCB89E6B4F24DB539
 Mods/BirthdayReminder_v1.2.2/modinfo.txt                      211  710D558242E427E863243EBAE881309FA43FBB6676B7956B91DB0131C284436D
@@ -19,21 +19,21 @@ Mods/MineHelper_v1.0.23/modinfo.txt                           206  82F11AF30C456
 Mods/ModManager_v1.2.27/modinfo.txt                           206  2091CE70BA40F311CC7596C7F586A54B0ECD901879D58F852D6582F7DF94C3B6
 Mods/ModManager_v1.2.27/modmanager.dll                     236032  1E99D3C35C8101600BAA9EDBEDF165702D2BF183B37336DE23212CB7345EB4DE
 Mods/MonsterMark_v1.1.5/modinfo.txt                           206  6508146BBAE65234A2404AA792B0E32B40F5E19145BC3D349583207BEB43313D
-Mods/MonsterMark_v1.1.5/monstermark.dll                    118784  08B0AB3BB4EDB2F814C6664987BC9486E2B227F538C68711520AA6C09CF9F536
+Mods/MonsterMark_v1.1.5/monstermark.dll                    118784  1079BFD2947707EC0CCB8BFCF13BF076A6B10622A53EC953E10FF7CC48E173B7
 Mods/SaveGuard_v1.3.19/modinfo.txt                            205  9766C7C82C0B23952D87FCC40470FE7EB6BDA8AFA77DF911CDF2CD554E1D8B80
-Mods/SaveGuard_v1.3.19/saveguard.dll                       102400  33E71B583780674BB3BFDEC8833B4F220CE05F21A9C563F76A0FE8CD9277F7FF
+Mods/SaveGuard_v1.3.19/saveguard.dll                       102400  53DD739BFE671A8BAD1B1218F72737CAACC845D74407CC8F7F8756587B2C6CDD
 Mods/Scarecrow_v1.0.15/modinfo.txt                            205  F554441D7BB5CCD0E1C02A00A5338A2175D7E06897BCC199E4AB29CE2908D296
 Mods/Scarecrow_v1.0.15/scarecrow.dll                        90624  C8125C76CFCDB4398BC935EFCED1E24FD1D5596E6B976B7A02CDC8E3076B3864
-README_使用说明.md                                              15529  FBC0BA090D87B0953F425C8B4EE1C646550D78F4977197F2C7DF4267FBEE1907
+README_使用说明.md                                              16570  98897AE379F798E47111028D559720814223D29E401A91A9E06CF67CE86ABCAA
 install.bat                                                  8030  83A24611902DC95B64612BE3555E728B5D1F6E4AE8A603C31EE83E9DDE3000E3
 uninstall.bat                                                6501  8110E84AA6B75FAE13079BE37B94C5262B45AB0ACD5D4A2AA33E27D0E609393D
-技术复盘_v1.33适配记录.md                                            8434  22DBEEB42EF676D406D1475A84C4DD09526E70FF364B0041421B5832C9961C18
+技术复盘_v1.33适配记录.md                                           13162  6EC470F3C499C896BF140B7B260A25706DBA4E53E298DBFB94479FE5429D2122
 游戏根目录/QoL_hot.json                                           8279  45BD530B3EC63173101900F69DFDD94630F7CCD08936B50CBBE1AFA88114EBAC
 游戏根目录/qol_log.cfg                                              16  6B01F5E11BCFDF86306913348A0D8FD892213E6566CE0FEAAF03415FDF4B2BFA
 游戏根目录/steam_api64.dll                                      178176  79FEC8DA6E11C62A9B60DF5B6D6B765E9728B1B4799366DE660295E9F2E4D52F
 游戏根目录/steam_api64_org.dll                                  317080  E3FE06E2D802C2F753AEB46869E2AF898F34715CE85F08001456FD8A80ECD21E
 ------------------------------------------------------------------------------------------------
-共 26 个文件，合计 1,573,018 字节
+共 26 个文件，合计 1,579,299 字节
 
 说明：
   install.bat          = 一键安装（自动定位游戏目录 / 备份原版 / 旧版让位 / 复制 / 校验）

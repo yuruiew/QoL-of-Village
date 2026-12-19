@@ -308,13 +308,13 @@ extern "C" __declspec(dllexport) void mod_init(void) {
 
     // v1.1.0 运行时净化初始化（函数绑定 + 环境取证；exe 门禁已验）
     // ------------------------------------------------------------
-    // v1.32 适配说明（2026-12-07）：save_repair.inl 内部仍然全部是 v1.20 的 RVA
+    // v1.33 适配说明（2026-12-19）：save_repair.inl 内部仍然全部是 v1.20 的 RVA
     // （SR_GAME_ROOT_RVA 0x111CC90 / SR_REGISTRY_LOOKUP_RVA 0x2C720 / 崩源 0x5D9022 …），
-    // 而且 InitSaveRepair() 会往 0x5D9022 写「空崩点硬化补丁」——在 v1.32 的 exe 上
+    // 而且 InitSaveRepair() 会往 0x5D9022 写「空崩点硬化补丁」——在 v1.33 的 exe 上
     // 那里是别的函数，写下去等于破坏游戏代码。
     // 因此本版本**只启用备份/校验模块**（save_guard.inl，自述「不依赖任何游戏 RVA」），
     // 净化模块整体禁用，等 RVA 重新定位后再放开。
-    Log("[SaveGuard] save_repair 未适配 v1.32（内含 v1.20 RVA 与 0x5D9022 补丁）→ 已禁用，仅启用备份/校验\n");
+    Log("[SaveGuard] save_repair 未适配 v1.33（内含 v1.20 RVA 与 0x5D9022 补丁）→ 已禁用，仅启用备份/校验\n");
     qol::obs::SetInt("saveguard", "repairEnabled", 0);
 
     qol::obs::SetInt("saveguard", "ready", 1);
@@ -324,7 +324,7 @@ extern "C" __declspec(dllexport) void mod_init(void) {
 extern "C" __declspec(dllexport) void mod_tick(void) {
     // 每帧调用 PumpSaveGuard，内部按轮询节流执行巡检
     PumpSaveGuard();
-    // v1.32: 净化泵已禁用（save_repair.inl 未适配，见 mod_init 注释）。
+    // v1.33: 净化泵已禁用（save_repair.inl 未适配，见 mod_init 注释）。
     // 保留调用点在，等 RVA 重定位完成后再放开，不要直接删。
     // if (g_supportedExe) PumpSaveRepair();
 }

@@ -755,13 +755,17 @@ static bool SettlePet(PetCandidate* c) {
         return false;
     }
 
-    // 回读验证
+    // 回读验证（v1.33: 同时回读 love 字段，确认原生 setter 真的写入，而非只回显请求值）
+    int loveAfter = -1;
+    DirectRead(reinterpret_cast<void*>(
+                   reinterpret_cast<uintptr_t>(c->status) + field::LOVE),
+               &loveAfter, sizeof(loveAfter));
     int after = -1;
     bool afterOk = ReadCaressState(c->status, &after);
-    Log("[Pet] settled uid=0x%llX dist=%.1f love %d -> %d (delta=%d x%d mult) mod=%d caress=%d(ok=%d)",
+    Log("[Pet] settled uid=0x%llX dist=%.1f love %d -> %d (readback=%d delta=%d x%d mult) mod=%d caress=%d(ok=%d)",
         static_cast<unsigned long long>(c->uniqueId),
-        c->dist, loveBefore, static_cast<int>(requestedLove), effectiveDelta,
-        gainMult, modifier, after, afterOk ? 1 : 0);
+        c->dist, loveBefore, static_cast<int>(requestedLove), loveAfter,
+        effectiveDelta, gainMult, modifier, after, afterOk ? 1 : 0);
     return true;
 }
 

@@ -1,8 +1,8 @@
 # Release notes — v1.33（适配 build 27130486）
 
 **适用游戏版本**：《Village in the Shade / 静谧田园》Steam build **27130486**（2026-12-18 更新）
-**发布包**：`VillageQoL_v1.33_build27130486.zip`（724,824 字节 / 27 项）
-**ZIP SHA-256**：`6CE0999B6D7C2AB2D674AA2E83690B1C60469A096CFD1153B530321F47145E1A`
+**发布包**：`VillageQoL_v1.33_build27130486.zip`（727,901 字节 / 27 项，2026-12-20 含实测修正重打）
+**ZIP SHA-256**：`651FFB814BE681238776CF6120DBB9087F62EA44AB71904751FE9BD617E635A1`
 
 ## 校验指纹
 
@@ -35,7 +35,7 @@
 - **`QoL_hot.json` 整表重新生成**：包含全部 MOD 的 190 个键，地址均为 v1.33；旧版热配置已失效，请勿混用（`install.bat` 会覆盖）。
 - 9 个 `modinfo.txt` 的 `game_tag / game_build / game_version` 已同步更新，否则 ModManager 会把 MOD 判为不兼容移入 `待用MOD`。
 - MonsterMark 文件顶部遗留的 47 个诊断回调 vtable 为多轮更新前的失效地址，本次改为新 exe 中真实存在的 ScriptCommand `MapSearchStatusInRect` 全对象回调 `0xE5C6B0`（只影响 F7 诊断与已退役的旧枚举路径；书/机件显示源是 `NightScanLiveMarks`）。
-- 本版尚未在游戏内逐项复测；v1.32 的实测结论仅作参考。如遇异常请附 `故障日志\qol_*.log`。
+- 2026-12-20 实测：9 个 MOD 全部加载成功；修正了 MonsterMark 漏改的 `offsetLoadExpected`（自检恢复 `InstallNightMapMarkers = OK`）、AutoPet 日志新增 `readback=` 回读字段、SaveGuard 禁用提示文案版本号改为 v1.33（详见下方「实测修正」）。如遇异常请附 `故障日志\qol_*.log`。
 
 ## 升级安装
 
@@ -43,3 +43,13 @@
 1. 用包内 `Mods\` 替换旧的 9 个 MOD 目录（目录名版本号已变，旧目录可删除）；
 2. 用包内 `游戏根目录\QoL_hot.json` 覆盖游戏根目录同名文件；
 3. 不需要重新复制 `steam_api64.dll` 与 `steam_api64_org.dll`（加载器未变）。
+
+## 实测修正（2026-12-20）
+
+| 项目 | 现象 | 修正 |
+|---|---|---|
+| MonsterMark v1.1.5 | 首轮进档 `instruction/RTTI/vtable/call-chain check FAILED; feature disabled safely` | `offsetLoadExpected[22]`（`0x2F7E22`）数组未随新 exe 更新 → 按实读字节重写（`F3 44 0F 10 25 49 9F BB 00 41 0F 28 D4 F3 44 0F 10 0D 94 9C BB 00`），重编译后 `InstallNightMapMarkers = OK` |
+| AutoPet v0.6.15 | 日志 `love 12 -> 19` 只是请求值，用户反馈“爱心没涨” | 爱心 = `clamp(love/400,0,5)`，每次 +7 仅约 2%/颗，属正常；`settled` 日志新增 `readback=` 真正回读 `love` 字段 |
+| SaveGuard v1.3.19 | 禁用提示里仍写 `未适配 v1.32` | 文案改为 `v1.33`（仅文案，仅备份/校验不变） |
+
+重打后各 DLL 变化：`autopet.dll`、`monstermark.dll`、`saveguard.dll`（其余 6 个不变）；`source/`、`docs/`、`releases/` 已同步。
