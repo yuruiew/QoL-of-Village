@@ -109,7 +109,8 @@ QoL-of-Village/
     ├── deploy.py                备份 + 部署 + 一键回滚
     ├── gen_manifest.py          生成文件清单
     ├── repack.py                打包 zip
-    └── (地址重定位 / 门禁复刻脚本，见 tools/README.md)
+    ├── qol_adapt.py             游戏更新适配全流程（plan/apply/verify/hot/build/deploy/new-release/package）
+    └── (其余地址重定位 / 门禁复刻脚本，见 tools/README.md)
 ```
 
 > `source/` 只放**已适配 v1.33 并验证过**的 MOD。原合集里的 AutoHarvest、ChestSort、Sower、SickleHarvest、SelfServiceStore、TimeFreeze、EyeFix、CameraZoom、AutoHarvest、ProductionAuto 等仍停留在 v1.30 地址，直接编译会装错 hook，**因此没有收录**。
@@ -173,6 +174,23 @@ python tools/deploy.py --rollback 20261206_195144
 7. **没有字节锚点的结构体偏移不要写死**：改成运行期探测（Scarecrow 的 `gimmick_` 字符串扫描），失效能安全降级。
 
 编译前先用 `tools/mm_verify.py`、`tools/sc_verify.py` 在 Python 里复刻 C++ 门禁跑一遍，比"编译 + 启动游戏 + 看日志"快两个数量级。
+
+## 下次游戏更新：一键适配脚本
+
+游戏再次更新时不用再逐个手写脚本，开发环境里跑 `qol_adapt.py`：
+
+```bash
+python qol/work/qol_adapt.py snapshot --build <当前build> --game-version <当前ver>   # 每个适配版完成后跑一次（当前 v1.33 已打基线）
+python qol/work/qol_adapt.py plan --exe "<新 village.exe>"                          # 自动推导；输出 [待确认]/[复核]
+python qol/work/qol_adapt.py apply --build <新build> --game-version <新ver> --dry-run
+python qol/work/qol_adapt.py apply --build <新build> --game-version <新ver>
+python qol/work/qol_adapt.py verify
+python qol/work/qol_adapt.py hot && python qol/work/qol_adapt.py build
+python qol/work/qol_adapt.py deploy
+python qol/work/qol_adapt.py new-release --date-note "适配新版本"
+```
+
+自动推导覆盖：RTTI 结构链（TD/COL/vtable）、掩码指令签名、RIP 引用反查、字符串、字节字面量与簇 delta 消歧；推导不出的少数项列清单并生成 `adapt_overrides.json` 让人工补表。详见 `docs/qol_adapt_适配脚本说明.md`。
 
 ## 致谢
 

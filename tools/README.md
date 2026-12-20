@@ -1,6 +1,25 @@
 # tools —— 构建与地址重定位脚本
 
-Python 3.8+，无第三方依赖（`sc_scan.py` 可选装 capstone，不装也能跑字节级扫描）。
+Python 3.8+；`qol_adapt.py` 需要 `capstone`（`pip install capstone`），其余旧脚本无第三方依赖（`sc_scan.py` 可选装 capstone）。
+
+## 全流程适配（推荐）
+
+| 脚本 | 用途 |
+|---|---|
+| `qol_adapt.py` | 游戏更新适配一条龙：`snapshot`（存基线与参考 exe）→ `plan`（自动重定位/输出待确认清单）→ `apply`（改源码/闸门/版本号）→ `verify`（复刻自检）→ `hot` → `build` → `deploy` → `new-release`（克隆发布目录+文档草稿）→ `package`。也提供 `all` 串联 |
+
+```bash
+python qol/work/qol_adapt.py plan --exe "<新 village.exe>"
+python qol/work/qol_adapt.py apply --build <新build> --game-version vX.Y --dry-run
+python qol/work/qol_adapt.py apply --build <新build> --game-version vX.Y
+python qol/work/qol_adapt.py verify
+python qol/work/qol_adapt.py hot && python qol/work/qol_adapt.py build
+python qol/work/qol_adapt.py deploy
+python qol/work/qol_adapt.py new-release --date-note "适配新版本"
+```
+
+完整用法、自动推导原理、人工补表（`adapt_overrides.json`）与局限见 `docs/qol_adapt_适配脚本说明.md`。
+（旧的手工脚本 `adapt_133.py` / `gen_hot_133.py` / `deploy_133.py` / `finalize_133.py` / `verify_mm_133.py` 保留作为 v1.33 历史记录，新版本适配直接用 `qol_adapt.py`。）
 
 ## 构建 / 部署
 
