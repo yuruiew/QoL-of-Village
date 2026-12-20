@@ -1,8 +1,8 @@
 # Release notes — v1.33（适配 build 27130486）
 
 **适用游戏版本**：《Village in the Shade / 静谧田园》Steam build **27130486**（2026-12-18 更新）
-**发布包**：`VillageQoL_v1.33_build27130486.zip`（727,901 字节 / 27 项，2026-12-20 含实测修正重打）
-**ZIP SHA-256**：`651FFB814BE681238776CF6120DBB9087F62EA44AB71904751FE9BD617E635A1`
+**发布包**：`VillageQoL_v1.33_build27130486.zip`（731,196 字节 / 28 项，2026-12-20 含安装器加固重打）
+**ZIP SHA-256**：`56168BAF49DB977309C8D775F046229C519EF17D747897EBCA87E5E779754C22`
 
 ## 校验指纹
 
@@ -53,3 +53,14 @@
 | SaveGuard v1.3.19 | 禁用提示里仍写 `未适配 v1.32` | 文案改为 `v1.33`（仅文案，仅备份/校验不变） |
 
 重打后各 DLL 变化：`autopet.dll`、`monstermark.dll`、`saveguard.dll`（其余 6 个不变）；`source/`、`docs/`、`releases/` 已同步。
+
+## 安装器加固（2026-12-20）
+
+| 项目 | 内容 |
+|---|---|
+| 现象 | 分享 v1.33 包给他人，安装后启动游戏 9 个 MOD 全被移进 `待用MOD\` |
+| 原因 | ModManager 启动时按 `modinfo.txt` 的 `game_tag` 与当前 `village.exe` 头 64KB tag 比对，不符即移出；而 v1.32/v1.33 的 exe 大小同为 18,455,560 字节，旧 `install.bat` 只查大小没拦住 |
+| 修改 | `install.bat` 改为「大小 + 头 64KB SHA-256 前 8 字节」校验，新增 `_qol_check.ps1`；哈希不符时提示可能是旧版 v1.32、引导 Steam 更新，并说明强行安装会被移进 `待用MOD\`（强制继续后结束再提示补救步骤）；辅助脚本缺失/系统组件不可用时退回大小校验并警告 |
+| 验证 | 真 v1.33 exe（通过）、同大小错误内容 exe（拦截+可强制）、100 字节 exe（SHORT→退回大小校验）、缺失 `_qol_check.ps1`（退回大小校验）四条路径均实测通过 |
+
+包内文件数 27 → 28（新增 `_qol_check.ps1`，`install.bat` 更新；其余 DLL/配置不变）。

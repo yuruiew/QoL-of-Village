@@ -6,6 +6,7 @@ title 静谧田园 QoL Mod 套件 v1.33 - 安装器
 set "PACK=%~dp0"
 if "%PACK:~-1%"=="\" set "PACK=%PACK:~0,-1%"
 set "EXE_SIZE=18455560"
+set "EXE_TAG=49CFEB9E40B03F94"
 set "GAME="
 set "MODLIST=AutoFish AutoPet BirthdayReminder HuntOneShot MineHelper ModManager MonsterMark SaveGuard Scarecrow"
 
@@ -31,18 +32,66 @@ if not defined GAME goto :err_nogame
 echo [游戏目录] %GAME%
 echo.
 
-rem ============ 2. 版本指纹校验 ============
+rem ============ 2. 版本指纹校验（大小 + 头 64KB SHA-256 前 8 字节） ============
 if not exist "%GAME%\village.exe" goto :err_badexe
 for %%I in ("%GAME%\village.exe") do set "SZ=%%~zI"
-if "%SZ%"=="%EXE_SIZE%" goto :ver_ok
+set "VER_MISMATCH=0"
+set "CHK="
+set "CHKSZ="
+set "CHKTAG="
+if exist "%PACK%\_qol_check.ps1" (
+    for /f "tokens=1,2,3" %%A in ('powershell -NoProfile -ExecutionPolicy Bypass -File "%PACK%\_qol_check.ps1" "%GAME%\village.exe" 2^>nul') do (
+        set "CHK=%%A"
+        set "CHKSZ=%%B"
+        set "CHKTAG=%%C"
+    )
+)
+if /i "%CHK%"=="OK" goto :chk_hash
+if /i "%CHK%"=="SHORT" (
+    echo [警告] village.exe 不足 64KB，不可能是正常的游戏主程序。
+    goto :chk_size
+)
+echo [警告] 无法读取 village.exe 的头 64KB 哈希（系统组件不可用或辅助脚本缺失），改为仅按文件大小校验。
+goto :chk_size
+
+:chk_hash
+if /i "%CHKTAG%"=="%EXE_TAG%" if "%SZ%"=="%EXE_SIZE%" goto :ver_ok
+if not "%SZ%"=="%EXE_SIZE%" goto :ver_bad_size
+echo [警告] village.exe 大小正确（%SZ% 字节），但头 64KB SHA-256 指纹不符！
+echo        期望 tag：%EXE_TAG%（build 27130486 / v1.33）
+echo        实际 tag：%CHKTAG%（%SZ% 字节）
+echo        很可能是游戏还停在旧版本（v1.32 build 26775982 的 village.exe 也是 %EXE_SIZE% 字节，
+echo        两者只能靠哈希区分），或者不是 Steam 原版 exe。
+echo        请先在 Steam 里更新游戏：库 -^> 右键游戏 -^> 属性 -^> 已安装文件 -^> 验证文件完整性，
+echo        更新完成后再重新运行本安装器。
+echo        如果现在继续安装：启动游戏时 ModManager 会因指纹不符把 9 个 MOD 全部移进
+echo        待用MOD\（不生效，但也不会崩）。
+echo.
+choice /c YN /n /m "  仍要继续安装吗？[Y=继续 / N=退出，推荐先更新游戏] "
+if errorlevel 2 goto :abort
+set "VER_MISMATCH=1"
+goto :ver_done
+
+:chk_size
+if "%SZ%"=="%EXE_SIZE%" goto :ver_ok_sizeonly
+:ver_bad_size
 echo [警告] village.exe 大小 %SZ% 字节，不是预期的 %EXE_SIZE% 字节。
 echo        说明游戏不是 build 27130486，本套 Mod 的地址是按该版本定位的，
 echo        装上去大概率不生效，少数情况下可能崩溃。
+echo        建议先在 Steam 里把游戏更新到最新，再重新运行本安装器。
 echo.
 choice /c YN /n /m "  仍要继续安装吗？[Y=继续 / N=退出] "
 if errorlevel 2 goto :abort
+set "VER_MISMATCH=1"
+goto :ver_done
+
+:ver_ok_sizeonly
+echo [校验] village.exe 大小匹配（%SZ% 字节）；未能校验哈希，建议更新到最新后再确认
+goto :ver_done
+
 :ver_ok
-echo [校验] 版本指纹匹配 build 27130486
+echo [校验] 版本指纹匹配：build 27130486 / v1.33（大小 %SZ% 字节，tag %CHKTAG%）
+:ver_done
 echo.
 
 rem ============ 3. 确认游戏未运行 ============
@@ -139,6 +188,12 @@ echo   · 首次加载成功后游戏根目录会出现「故障日志」文件夹
 echo   · 关闭日志：把 qol_log.cfg 里的 level=1 改成 level=0
 echo   · 卸载：双击本目录下的 uninstall.bat
 echo.
+if "%VER_MISMATCH%"=="1" (
+    echo [注意] 本次是在版本指纹不符的情况下强制安装的。
+    echo        如果启动后发现 MOD 都被移进了 游戏根目录\待用MOD\，说明游戏版本不对：
+    echo        请先在 Steam 更新/验证游戏，删掉 待用MOD\ 里那些文件夹，再重新运行本安装器。
+    echo.
+)
 echo 详细说明见 README_使用说明.md
 echo.
 pause

@@ -17,6 +17,7 @@
 - `QoL_hot.json` 按新地址整表重新生成（190 键），旧版热配置已失效。
 - MonsterMark 顺带修正了遗留多年的失效诊断回调表（仅 F7 诊断路径）。
 - 2026-12-20 进档实测：9 个 MOD 全部加载成功；修正 MonsterMark 漏改的 `offsetLoadExpected`（`InstallNightMapMarkers = OK`）、AutoPet 日志加 `readback=` 回读、SaveGuard 文案版本号（→ v1.33），重打包发布。
+- 安装器加固：`install.bat` 改为校验 `village.exe` 大小 + 头 64KB SHA-256（tag），不再只看大小（v1.32 与 v1.33 大小相同，只看大小会让旧版游戏被误装）；新增 `_qol_check.ps1`。
 - 详见 `docs/RELEASE_NOTES_v1.33.md` 与 `docs/技术复盘_v1.33适配记录.md`。
 
 ---
@@ -37,7 +38,7 @@
 
 > 仓库根目录本身就带 `Mods/` 和 `游戏根目录/`，所以**克隆下来直接双击 `install.bat` 就能装**，不必先解压 zip。zip 只是给不想用 git 的人准备的同一份内容。
 
-安装器会自动完成四件事：定位游戏目录（Steam 卸载注册表 → SteamPath → 全盘常见路径 → 手动输入）→ 备份原版基座 → 同前缀旧版本移到 `待用MOD\` → 复制 MOD 并逐个核对。版本指纹不符只警告、不阻断。
+安装器会自动完成四件事：定位游戏目录（Steam 卸载注册表 → SteamPath → 全盘常见路径 → 手动输入）→ 备份原版基座 → 同前缀旧版本移到 `待用MOD\` → 复制 MOD 并逐个核对。安装前会校验 `village.exe` 大小 + 头 64KB SHA-256（`_qol_check.ps1`，tag `49CFEB9E40B03F94`）；不符只警告并询问，不强制阻断（v1.32 与 v1.33 的 exe 大小相同，必须靠哈希区分）。
 
 **卸载**：双击 `uninstall.bat`。可选「只还原 DLL」或「彻底清理」（`Mods` 与配置整体移到 `待用MOD_已卸载_<时间戳>\`，不直接删除）。
 
@@ -84,7 +85,8 @@
 QoL-of-Village/
 ├── README.md
 ├── LICENSE                      MIT
-├── install.bat                  一键安装（GBK 编码，cmd 直接双击）
+├── install.bat                  一键安装（GBK 编码，cmd 直接双击；校验大小+头 64KB 哈希）
+├── _qol_check.ps1               安装器辅助：算 village.exe 头 64KB SHA-256 前 8 字节
 ├── uninstall.bat                一键卸载
 ├── Mods/                        9 个 MOD（install.bat 从这里复制）
 ├── 游戏根目录/                   steam_api64.dll 加载器 + QoL_hot.json + qol_log.cfg

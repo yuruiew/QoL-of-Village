@@ -16,6 +16,7 @@
 > - **实测修正 1（MonsterMark）**：`offsetLoadExpected` 22 字节期望值漏改导致自检失败 → 已按新 exe 实读字节改正；`InstallNightMapMarkers = OK`。
 > - **实测修正 2（AutoPet）**：`settled` 日志新增 `readback=`（写入后真正回读 `love` 字段），便于确认写入生效。
 > - **实测修正 3（SaveGuard）**：禁用提示文案中的版本号从 v1.32 改为 v1.33（仅文案，功能不变）。
+> - **安装器加固**：`install.bat` 改为校验 `village.exe` 大小 + 头 64KB SHA-256（tag）。大小相同但哈希不符（典型：游戏还停在 v1.32）时，明确提示先在 Steam 更新并说明强行安装的后果；同时新增辅助脚本 `_qol_check.ps1`。
 
 ---
 
@@ -23,11 +24,12 @@
 
 ### 懒人法（推荐）
 
-关闭游戏 → 双击包内 **`install.bat`**。脚本会自动完成：定位游戏目录（Steam 注册表 / 拖入路径 / 手动输入三选一）→ 备份原版 DLL → 旧版让位 → 复制 Mod → 版本指纹校验。校验不一致只警告，不阻断。
+关闭游戏 → 双击包内 **`install.bat`**。脚本会自动完成：定位游戏目录（Steam 注册表 / 拖入路径 / 手动输入三选一）→ 备份原版 DLL → 旧版让位 → 复制 Mod → 版本指纹校验（`village.exe` 大小 + 头 64KB SHA-256 前 8 字节）。指纹不符只警告并询问，不强制阻断。
 
 卸载同样双击 **`uninstall.bat`**，会把 `steam_api64.dll` 还原成 Valve 原版并清理 Mod 目录。
 
-> 脚本只认 `village.exe` 大小为 **18,455,560 字节**（build 27130486）。游戏更新后脚本会提示"版本不符"并询问是否继续。
+> **版本校验**：`install.bat` 会同时校验 `village.exe` 的大小（18,455,560 字节）和**头 64KB 的 SHA-256 前 8 字节**（tag `49CFEB9E40B03F94`，由同目录的 `_qol_check.ps1` 调用系统组件计算，请让它和 `install.bat` 放在一起；缺失时会退回只查大小并给出警告）。
+> **注意**：v1.32（build 26775982）的 `village.exe` 大小和 v1.33 **完全一样**，只看大小区分不了——哈希不符时脚本会提示「请先在 Steam 更新游戏」。此时选 `N` 退出，更新完成后再重新运行 `install.bat`。若强行选 `Y`，启动后 ModManager 会把 MOD 全部移进 `待用MOD\`（不生效、不崩溃），更新后删掉 `待用MOD\` 里这些文件夹再重跑 `install.bat` 即可。
 
 ### 干净安装（手动，逐步对照）
 
@@ -277,6 +279,7 @@ async=1      ; 1=异步写盘（推荐）
 | `prologue mismatch` | 目标函数开头字节变了 | 地址失效，需要重新定位 |
 | `clock base FAIL` / `save FAIL` | 只在进游戏前 2 秒和退出后出现 = 正常 | 无需处理 |
 | `reject insane RVA 0x0` | 该地址被显式关闭 | 对应功能会缺失，见已知限制 |
+| 启动后 MOD 全被移进 `待用MOD\` | `modinfo.txt` 的 `game_tag` 与自己 exe 的指纹不符：游戏没更新到 build 27130486（如还在 v1.32），或装了别的版本的 MOD | 看 `故障日志\qol_modmanager.log` 里的 `cur=`；先在 Steam 更新/验证游戏，删掉 `待用MOD\` 里这些文件夹后重跑 `install.bat` |
 
 ---
 

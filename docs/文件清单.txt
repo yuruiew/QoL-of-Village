@@ -24,22 +24,24 @@ Mods/SaveGuard_v1.3.19/modinfo.txt                            205  9766C7C82C0B2
 Mods/SaveGuard_v1.3.19/saveguard.dll                       102400  53DD739BFE671A8BAD1B1218F72737CAACC845D74407CC8F7F8756587B2C6CDD
 Mods/Scarecrow_v1.0.15/modinfo.txt                            205  F554441D7BB5CCD0E1C02A00A5338A2175D7E06897BCC199E4AB29CE2908D296
 Mods/Scarecrow_v1.0.15/scarecrow.dll                        90624  C8125C76CFCDB4398BC935EFCED1E24FD1D5596E6B976B7A02CDC8E3076B3864
-README_使用说明.md                                              16570  98897AE379F798E47111028D559720814223D29E401A91A9E06CF67CE86ABCAA
-install.bat                                                  8030  83A24611902DC95B64612BE3555E728B5D1F6E4AE8A603C31EE83E9DDE3000E3
+README_使用说明.md                                              17882  F1C5CA9EA9F52CB349CE1023C63DB5E00554C5B3681109D52F23205760E18303
+_qol_check.ps1                                               1163  305D94357E1FCA7E9E907A373C2B8D4466E7E542FB037A5182E0CBF9CAF45A8B
+install.bat                                                 10194  A5525FF62930212399C97E9AF340499A957F7212083CC70B187E0F8454F7703C
 uninstall.bat                                                6501  8110E84AA6B75FAE13079BE37B94C5262B45AB0ACD5D4A2AA33E27D0E609393D
-技术复盘_v1.33适配记录.md                                           13162  6EC470F3C499C896BF140B7B260A25706DBA4E53E298DBFB94479FE5429D2122
+技术复盘_v1.33适配记录.md                                           15328  0B7AC6A2F5E41EE497924E6C4AF550496BFAFA297C856687D85914F7679A3106
 游戏根目录/QoL_hot.json                                           8279  45BD530B3EC63173101900F69DFDD94630F7CCD08936B50CBBE1AFA88114EBAC
 游戏根目录/qol_log.cfg                                              16  6B01F5E11BCFDF86306913348A0D8FD892213E6566CE0FEAAF03415FDF4B2BFA
 游戏根目录/steam_api64.dll                                      178176  79FEC8DA6E11C62A9B60DF5B6D6B765E9728B1B4799366DE660295E9F2E4D52F
 游戏根目录/steam_api64_org.dll                                  317080  E3FE06E2D802C2F753AEB46869E2AF898F34715CE85F08001456FD8A80ECD21E
 ------------------------------------------------------------------------------------------------
-共 26 个文件，合计 1,579,299 字节
+共 27 个文件，合计 1,586,104 字节
 
 说明：
   install.bat          = 一键安装（自动定位游戏目录 / 备份原版 / 旧版让位 / 复制 / 校验）
   uninstall.bat        = 一键卸载（还原原版 steam_api64.dll，可选彻底清理）
   steam_api64.dll      = Mod 加载器（178,176 字节）
   steam_api64_org.dll  = Valve 原版备份（317,080 字节），卸载时用它还原
+  _qol_check.ps1       = 安装器辅助：读取 village.exe 头 64KB 的 SHA-256 前 8 字节（tag）做版本校验
   QoL_hot.json         = v1.33 地址热配置（全量键值；必须与 DLL 同版）
   其余 .dll            = 各功能 Mod，放在 Mods\<名称>\ 下
 
