@@ -1,8 +1,8 @@
 # Release notes — v1.33（适配 build 27130486）
 
 **适用游戏版本**：《Village in the Shade / 静谧田园》Steam build **27130486**（2026-12-18 更新）
-**发布包**：`VillageQoL_v1.33_build27130486.zip`（731,196 字节 / 28 项，2026-12-20 含安装器加固重打）
-**ZIP SHA-256**：`56168BAF49DB977309C8D775F046229C519EF17D747897EBCA87E5E779754C22`
+**发布包**：`VillageQoL_v1.33_build27130486.zip`（731,209 字节 / 28 项，2026-12-20 含安装器加固重打）
+**ZIP SHA-256**：`1E34378D7B35929F0B0F7B5A96EEE62F4AFD0F7B3F3ACC1F9016FDC4417F386C`
 
 ## 校验指纹
 

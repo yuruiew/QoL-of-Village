@@ -24,7 +24,7 @@ lines = []
 lines.append('静谧田园 QoL Mod 套件 v1.33 文件清单')
 lines.append('适用：build 27130486 / village.exe 18,455,560 字节')
 lines.append('village.exe SHA-256：3896339434828D0C87F035F78856E9A1BC40206B927E67C22C097732FB4297A2')
-lines.append('生成时间：2026-12-20（含实测修正重打）')
+lines.append('生成时间：2026-12-20（含实测修正 + 安装器加固重打）')
 lines.append('=' * 96)
 lines.append('')
 lines.append(f'{"文件":<56}{"字节":>9}  SHA-256')

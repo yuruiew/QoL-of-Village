@@ -24,7 +24,7 @@
 
 ## 下载
 
-- **二进制包**：`releases/VillageQoL_v1.33_build27130486.zip`（711 KB / 27 项）
+- **二进制包**：`releases/VillageQoL_v1.33_build27130486.zip`（约 714 KB / 28 项，731,209 字节）
 - **源码**：本仓库 `source/` 目录，8 个功能 MOD + `ModManager` + `QoL_Shared` 共享框架 + `PluginTemplate` 脚手架
 - 包内附 `README_使用说明.md`（玩家向）、`技术复盘_v1.33适配记录.md`（开发者向）、`文件清单.txt`（逐文件 SHA-256）
 
